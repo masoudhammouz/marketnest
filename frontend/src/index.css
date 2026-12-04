@@ -1,0 +1,48 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2933;
+  background: #f5f7f6;
+  --brand: #2f6f4f;
+  --line: #dde3e0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--brand); }
+
+header { display: flex; align-items: center; gap: 24px; padding: 12px 24px; background: #fff; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+nav { display: flex; gap: 16px; flex: 1; }
+nav a, .who a { text-decoration: none; color: #52606d; }
+nav a.active { color: var(--brand); font-weight: 600; }
+.who { display: flex; align-items: center; gap: 12px; font-size: 0.9rem; }
+
+main { max-width: 1200px; margin: 24px auto; padding: 0 24px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+.narrow { max-width: 420px; margin: 40px auto; display: flex; flex-direction: column; gap: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+input, select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+
+button { padding: 8px 14px; border: 0; border-radius: 6px; background: var(--brand); color: #fff; font: inherit; cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: default; }
+button.secondary { background: #e4ebe7; color: #1f2933; }
+button.small { padding: 4px 10px; font-size: 0.85rem; }
+
+.tabs { display: flex; gap: 6px; margin-bottom: 16px; }
+.tabs button { background: #e4ebe7; color: #1f2933; }
+.tabs button.active { background: var(--brand); color: #fff; }
+.filters { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); margin-bottom: 12px; font-size: 0.9rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: #eef2f0; font-weight: 600; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.tile { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.tile span { color: #52606d; font-size: 0.85rem; }
+.tile strong { font-size: 1.4rem; }
+
+.badge { padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; background: #e4ebe7; }
+.badge.active { background: #d8f0e2; color: #1d6b40; }
+.badge.suspended { background: #fbe0de; color: #a0302a; }
+.muted { color: #7b8794; }
+.error { color: #b42318; }

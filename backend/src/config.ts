@@ -1,0 +1,32 @@
+import 'dotenv/config';
+
+function required(name: string, fallback?: string): string {
+  const value = process.env[name] ?? fallback;
+  if (value === undefined || value === '') throw new Error(`Missing environment variable ${name} (see .env.example)`);
+  return value;
+}
+
+export const config = {
+  port: Number(process.env.PORT ?? 4000),
+  corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
+  db: {
+    host: process.env.DB_HOST ?? '127.0.0.1',
+    port: Number(process.env.DB_PORT ?? 3306),
+    user: required('DB_USER', 'app'),
+    password: process.env.DB_PASSWORD ?? 'app',
+    database: process.env.DB_NAME ?? 'shopdb',
+    connectionLimit: Number(process.env.DB_POOL_SIZE ?? 10),
+    // MySQL 8 users (caching_sha2_password) need the server's RSA key on a non-TLS connection.
+    // Fine for a local server; never turn this on for a database across a network.
+    allowPublicKeyRetrieval: ['127.0.0.1', 'localhost'].includes(process.env.DB_HOST ?? '127.0.0.1'),
+  },
+  jwt: {
+    secret: required('JWT_SECRET', process.env.NODE_ENV === 'production' ? undefined : 'dev-only-change-me'),
+    expiresIn: process.env.JWT_EXPIRES_IN ?? '2h',
+  },
+  auth: {
+    bcryptCost: Number(process.env.BCRYPT_COST ?? 10),
+    maxFailedLogins: 5,
+    lockMinutes: 15,
+  },
+};
