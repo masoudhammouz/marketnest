@@ -2,7 +2,9 @@ import { Link, NavLink, Route, Routes } from 'react-router-dom';
 import { RequireRole, useAuth } from './auth';
 import { LoginPage, RegisterPage } from './pages/AuthPages';
 import { AdminPage } from './pages/AdminPage';
-import { HomePage, MerchantPage } from './pages/HomePages';
+import { MerchantPage } from './pages/HomePages';
+import { CatalogPage } from './pages/CatalogPage';
+import { ProductPage } from './pages/ProductPage';
 
 export default function App() {
   const { user, logout } = useAuth();
@@ -25,7 +27,9 @@ export default function App() {
       </header>
       <main>
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<CatalogPage />} />
+          <Route path="/stores/:slug" element={<CatalogPage />} />
+          <Route path="/products/:id" element={<ProductPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/merchant" element={<RequireRole roles={['merchant']}><MerchantPage /></RequireRole>} />

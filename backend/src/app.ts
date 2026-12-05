@@ -8,6 +8,7 @@ import { errorHandler, notFound } from './lib/errors.js';
 import { authRouter } from './routes/auth.js';
 import { adminRouter } from './routes/admin.js';
 import { merchantRouter } from './routes/merchant.js';
+import { catalogRouter } from './routes/catalog.js';
 
 export const app = express();
 
@@ -25,7 +26,8 @@ app.get('/api/health', async (_req, res) => {
 app.use('/api/auth', authRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/merchant', merchantRouter);
-// Section 2 → app.use('/api/catalog', ...)   Section 3 → app.use('/api/cart', ...), ('/api/orders', ...)
+app.use('/api/catalog', catalogRouter);
+// Section 3 → app.use('/api/cart', ...), ('/api/orders', ...)
 
 app.use(notFound);
 app.use(errorHandler);
