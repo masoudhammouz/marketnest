@@ -19,6 +19,7 @@ export const config = {
     // MySQL 8 users (caching_sha2_password) need the server's RSA key on a non-TLS connection.
     // Fine for a local server; never turn this on for a database across a network.
     allowPublicKeyRetrieval: ['127.0.0.1', 'localhost'].includes(process.env.DB_HOST ?? '127.0.0.1'),
+    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: true } : undefined,
   },
   jwt: {
     secret: required('JWT_SECRET', process.env.NODE_ENV === 'production' ? undefined : 'dev-only-change-me'),
