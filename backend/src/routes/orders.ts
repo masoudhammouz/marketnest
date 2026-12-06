@@ -114,6 +114,9 @@ const orderSummary = `o.id, o.order_number AS orderNumber, o.status, o.currency,
                       o.item_count AS itemCount, o.created_at AS createdAt, s.name AS storeName`;
 const ownedOrders = `FROM customer_links c
                      JOIN orders o ON o.customer_id = c.customer_id AND o.tenant_id = c.tenant_id AND o.store_id = c.store_id
+                                  -- only orders placed through this account: a store may already have a
+                                  -- customer row with the same email from the kit's data
+                                  AND o.created_at >= c.created_at
                      JOIN stores s ON s.id = o.store_id AND s.tenant_id = o.tenant_id`;
 
 ordersRouter.get('/', async (req, res) => {

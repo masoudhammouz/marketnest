@@ -5,9 +5,9 @@ React + TypeScript · Node.js + Express · MySQL 8.4 (course `shopdb`) · later 
 
 | Section | Owner | Status |
 |---|---|---|
-| 1. Accounts, roles, admin panel | Masoud | ✅ first version |
-| 2. Store directory, catalogue, search | — | not started |
-| 3. Cart, checkout, order history | — | [implemented](docs/section-3-orders.md) |
+| 1. Accounts, roles, admin panel | Masoud | ✅ [implemented](docs/section-1-auth-admin.md) |
+| 2. Store directory, catalogue, search | — | ✅ [implemented](docs/section-2-catalog.md) |
+| 3. Cart, checkout, order history | Abdulrahman | ✅ [implemented](docs/section-3-orders.md) |
 | 4. Seller dashboard | — | not started |
 
 ```

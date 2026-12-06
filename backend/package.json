@@ -10,7 +10,9 @@
     "db:migrate": "tsx scripts/migrate.ts up",
     "db:down": "tsx scripts/migrate.ts down",
     "db:status": "tsx scripts/migrate.ts status",
-    "test:api": "tsx scripts/smoke-test.ts"
+    "test:api": "tsx scripts/smoke-test.ts",
+    "test:catalog": "tsx scripts/smoke-catalog.ts",
+    "test:orders": "tsx scripts/smoke-orders.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
