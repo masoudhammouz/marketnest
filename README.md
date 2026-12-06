@@ -8,7 +8,7 @@ React + TypeScript · Node.js + Express · MySQL 8.4 (course `shopdb`) · later 
 | 1. Accounts, roles, admin panel | Masoud | ✅ [implemented](docs/section-1-auth-admin.md) |
 | 2. Store directory, catalogue, search | Hossam | ✅ [implemented](docs/section-2-catalog.md) |
 | 3. Cart, checkout, order history | Abdulrahman | ✅ [implemented](docs/section-3-orders.md) |
-| 4. Seller dashboard | Moqtada | ✅ [implemented](docs/section-4-seller.md) |
+| 4. Seller dashboard | Saif | ✅ [implemented](docs/section-4-seller.md) |
 
 ```
 marketnest/
