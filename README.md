@@ -8,7 +8,7 @@ React + TypeScript · Node.js + Express · MySQL 8.4 (course `shopdb`) · later 
 | 1. Accounts, roles, admin panel | Masoud | ✅ [implemented](docs/section-1-auth-admin.md) |
 | 2. Store directory, catalogue, search | — | ✅ [implemented](docs/section-2-catalog.md) |
 | 3. Cart, checkout, order history | Abdulrahman | ✅ [implemented](docs/section-3-orders.md) |
-| 4. Seller dashboard | — | not started |
+| 4. Seller dashboard | Moqtada | ✅ [implemented](docs/section-4-seller.md) |
 
 ```
 marketnest/
@@ -98,5 +98,10 @@ For the full dataset set `DB_NAME=shopdb_full` in `backend/.env` and run `npm ru
 | GET | `/api/admin/stores?status=&q=&after=` | admin |
 | PATCH | `/api/admin/stores/:id/status` | admin |
 | GET | `/api/admin/audit?tenantId=&after=` | admin |
+| PATCH | `/api/merchant/stores/:id` | merchant (own tenant only) |
+| GET / POST / PATCH | `/api/merchant/products`, `/api/merchant/products/:id` | merchant |
+| PATCH | `/api/merchant/products/:id/stock` | merchant |
+| GET / PATCH | `/api/merchant/orders?storeId=&status=&after=`, `/api/merchant/orders/:id/status` | merchant |
+| GET | `/api/merchant/sales?storeId=&days=&to=` | merchant |
 
 Send the token from login as `Authorization: Bearer <token>`.

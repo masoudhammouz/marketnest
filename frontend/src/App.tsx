@@ -2,7 +2,7 @@ import { Link, NavLink, Route, Routes } from 'react-router-dom';
 import { RequireRole, useAuth } from './auth';
 import { LoginPage, RegisterPage } from './pages/AuthPages';
 import { AdminPage } from './pages/AdminPage';
-import { MerchantPage } from './pages/HomePages';
+import { MerchantPage } from './pages/MerchantPage';
 import { CatalogPage } from './pages/CatalogPage';
 import { ProductPage } from './pages/ProductPage';
 import { CartPage } from './pages/CartPage';
