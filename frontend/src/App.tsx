@@ -5,6 +5,8 @@ import { AdminPage } from './pages/AdminPage';
 import { MerchantPage } from './pages/HomePages';
 import { CatalogPage } from './pages/CatalogPage';
 import { ProductPage } from './pages/ProductPage';
+import { CartPage } from './pages/CartPage';
+import { OrdersPage, OrderDetailPage } from './pages/OrdersPage';
 
 export default function App() {
   const { user, logout } = useAuth();
@@ -14,6 +16,7 @@ export default function App() {
         <Link to="/" className="brand">MarketNest</Link>
         <nav>
           <NavLink to="/">Shop</NavLink>
+          {user?.role === 'customer' && <><NavLink to="/cart">Cart</NavLink><NavLink to="/orders">Orders</NavLink></>}
           {user?.role === 'merchant' && <NavLink to="/merchant">My store</NavLink>}
           {user?.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
         </nav>
@@ -30,6 +33,9 @@ export default function App() {
           <Route path="/" element={<CatalogPage />} />
           <Route path="/stores/:slug" element={<CatalogPage />} />
           <Route path="/products/:id" element={<ProductPage />} />
+          <Route path="/cart" element={<RequireRole roles={['customer']}><CartPage /></RequireRole>} />
+          <Route path="/orders" element={<RequireRole roles={['customer']}><OrdersPage /></RequireRole>} />
+          <Route path="/orders/:id" element={<RequireRole roles={['customer']}><OrderDetailPage /></RequireRole>} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/merchant" element={<RequireRole roles={['merchant']}><MerchantPage /></RequireRole>} />

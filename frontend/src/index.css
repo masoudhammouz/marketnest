@@ -46,3 +46,17 @@ th { background: #eef2f0; font-weight: 600; }
 .badge.suspended { background: #fbe0de; color: #a0302a; }
 .muted { color: #7b8794; }
 .error { color: #b42318; }
+
+.commerce-section { margin-bottom: 20px; }
+.commerce-table { overflow-x: auto; }
+.commerce-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.commerce-actions input { width: 90px; }
+.commerce-checkout { display: grid; gap: 12px; max-width: 360px; }
+section > .commerce-actions { margin-top: 16px; }
+.commerce-totals { display: grid; grid-template-columns: auto auto; gap: 6px 16px; width: fit-content; }
+.commerce-totals dd { margin: 0; text-align: right; }
+
+@media (max-width: 600px) {
+  header, header nav { flex-wrap: wrap; gap: 12px; }
+  header nav { min-width: max-content; }
+}

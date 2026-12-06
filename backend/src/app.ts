@@ -9,6 +9,8 @@ import { authRouter } from './routes/auth.js';
 import { adminRouter } from './routes/admin.js';
 import { merchantRouter } from './routes/merchant.js';
 import { catalogRouter } from './routes/catalog.js';
+import { cartRouter } from './routes/cart.js';
+import { ordersRouter } from './routes/orders.js';
 
 export const app = express();
 
@@ -27,7 +29,8 @@ app.use('/api/auth', authRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/merchant', merchantRouter);
 app.use('/api/catalog', catalogRouter);
-// Section 3 → app.use('/api/cart', ...), ('/api/orders', ...)
+app.use('/api/cart', cartRouter);
+app.use('/api/orders', ordersRouter);
 
 app.use(notFound);
 app.use(errorHandler);

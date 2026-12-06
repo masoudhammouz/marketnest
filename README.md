@@ -7,7 +7,7 @@ React + TypeScript · Node.js + Express · MySQL 8.4 (course `shopdb`) · later 
 |---|---|---|
 | 1. Accounts, roles, admin panel | Masoud | ✅ first version |
 | 2. Store directory, catalogue, search | — | not started |
-| 3. Cart, checkout, order history | — | not started |
+| 3. Cart, checkout, order history | — | [implemented](docs/section-3-orders.md) |
 | 4. Seller dashboard | — | not started |
 
 ```

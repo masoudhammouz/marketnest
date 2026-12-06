@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api';
+import { useAuth } from '../auth';
 
 interface Product {
   id: number; sku: string; title: string; category: string; price: string; stockQty: number;
@@ -33,6 +34,40 @@ export function ProductPage() {
       <span className={`badge ${product.stockQty > 0 ? 'active' : 'suspended'}`}>
         {product.stockQty > 0 ? `In stock (${product.stockQty})` : 'Out of stock'}
       </span>
+      <AddToCart key={product.id} product={product} />
     </section>
+  );
+}
+
+function AddToCart({ product }: { product: Product }) {
+  const { user, ready } = useAuth();
+  const [busy, setBusy] = useState(false);
+  const [added, setAdded] = useState(false);
+  const [error, setError] = useState('');
+
+  if (!ready || product.stockQty <= 0) return null;
+  if (!user) return <p><Link to="/login" state={{ from: `/products/${product.id}` }}>Sign in to add to cart</Link></p>;
+  if (user.role !== 'customer') return null;
+
+  async function add() {
+    setBusy(true);
+    setAdded(false);
+    setError('');
+    try {
+      await api('/cart/items', { method: 'POST', body: { productId: product.id, quantity: 1 } });
+      setAdded(true);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="commerce-actions">
+      <button disabled={busy} onClick={add}>{busy ? 'Adding…' : 'Add to cart'}</button>
+      {added && <span role="status">Added. <Link to="/cart">View cart</Link></span>}
+      {error && <span className="error" role="alert">{error}</span>}
+    </div>
   );
 }
