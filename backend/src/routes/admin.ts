@@ -37,7 +37,7 @@ adminRouter.get('/stats', async (_req, res) => {
               (SELECT COUNT(*) FROM store_moderation WHERE status = 'suspended') AS suspended_stores,
               (SELECT COUNT(*) FROM products) AS products,
               (SELECT COUNT(*) FROM customers) AS customers,
-              (SELECT COUNT(*) FROM orders) AS orders`, // InnoDB counts via the smallest index (fk_orders_store)
+              (SELECT COUNT(*) FROM orders) AS orders`, // InnoDB counts via the smallest index (ix_orders_store)
     ),
     // newest audit rows sit at the end of the primary key: a backward PK range, no created_at index needed
     pool.query<Row[]>(
@@ -127,7 +127,7 @@ adminRouter.get('/stores', async (req, res) => {
             (SELECT u.email FROM tenant_members tm JOIN app_users u ON u.id = tm.user_id
               WHERE tm.tenant_id = s.tenant_id AND tm.member_role = 'owner' LIMIT 1) AS ownerEmail,
             -- counted only for the 20 stores on this page; each one is a range on an index that
-            -- starts with store_id (uq_products_store_sku, fk_orders_store) — "Using index", no row reads
+            -- starts with store_id (uq_products_store_sku, ix_orders_store) — "Using index", no row reads
             (SELECT COUNT(*) FROM products p WHERE p.store_id = s.id) AS products,
             (SELECT COUNT(*) FROM orders o WHERE o.store_id = s.id) AS orders
      FROM stores s
