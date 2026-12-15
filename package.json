@@ -18,6 +18,8 @@
     "full:status": "npm run full:status --prefix backend",
     "full:test": "npm run full:test --prefix backend",
     "speed": "npm run speed --prefix backend",
-    "full:speed": "npm run full:speed --prefix backend"
+    "full:speed": "npm run full:speed --prefix backend",
+    "full:monitor": "npm run full:monitor --prefix backend",
+    "kibana:setup": "node db/evidence/t09/kibana-setup.mjs"
   }
 }
