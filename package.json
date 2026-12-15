@@ -16,6 +16,8 @@
     "full:dev:api": "npm run full:dev --prefix backend",
     "full:migrate": "npm run full:migrate --prefix backend",
     "full:status": "npm run full:status --prefix backend",
-    "full:test": "npm run full:test --prefix backend"
+    "full:test": "npm run full:test --prefix backend",
+    "speed": "npm run speed --prefix backend",
+    "full:speed": "npm run full:speed --prefix backend"
   }
 }
