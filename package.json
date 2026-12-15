@@ -12,6 +12,10 @@
     "test:catalog": "npm run test:catalog --prefix backend",
     "test:orders": "npm run test:orders --prefix backend",
     "test:merchant": "npm run test:merchant --prefix backend",
-    "test:all": "npm run test:api && npm run test:catalog && npm run test:orders && npm run test:merchant"
+    "test:all": "npm run test:api && npm run test:catalog && npm run test:orders && npm run test:merchant",
+    "full:dev:api": "npm run full:dev --prefix backend",
+    "full:migrate": "npm run full:migrate --prefix backend",
+    "full:status": "npm run full:status --prefix backend",
+    "full:test": "npm run full:test --prefix backend"
   }
 }

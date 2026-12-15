@@ -13,7 +13,11 @@
     "test:api": "tsx scripts/smoke-test.ts",
     "test:catalog": "tsx scripts/smoke-catalog.ts",
     "test:orders": "tsx scripts/smoke-orders.ts",
-    "test:merchant": "tsx scripts/smoke-merchant.ts"
+    "test:merchant": "tsx scripts/smoke-merchant.ts",
+    "full:dev": "tsx watch src/server.ts --full",
+    "full:migrate": "tsx scripts/migrate.ts up --full",
+    "full:status": "tsx scripts/migrate.ts status --full",
+    "full:test": "tsx scripts/smoke-test.ts --full && tsx scripts/smoke-catalog.ts --full && tsx scripts/smoke-orders.ts --full && tsx scripts/smoke-merchant.ts --full"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

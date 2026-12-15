@@ -5,3 +5,7 @@ dist/
 .DS_Store
 .claude/
 CLAUDE.md
+.env.*
+!.env.example
+!.env.full.example
+db/evidence/**/*.log

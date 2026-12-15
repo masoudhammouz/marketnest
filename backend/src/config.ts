@@ -1,4 +1,8 @@
-import 'dotenv/config';
+import { config as loadEnv } from 'dotenv';
+
+// `--full` on the command line (npm run full:*) uses backend/.env.full: the local WSL server with
+// shopdb_full, the demo database. Without it, backend/.env (the shared Azure server) as before.
+loadEnv({ path: process.argv.includes('--full') ? '.env.full' : '.env', quiet: true });
 
 function required(name: string, fallback?: string): string {
   const value = process.env[name] ?? fallback;

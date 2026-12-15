@@ -1,0 +1,61 @@
+# Local services for the final demo (Docker Desktop). Run from the repo root:
+#   docker compose up -d                       Elasticsearch + Kibana
+#   docker compose --profile replica up -d     + MySQL replica on :3307 (T08, Abdulrahman)
+#   docker compose --profile shard up -d       + second shard on :3308 (T06 bonus, Saif)
+#   docker compose down                        stop everything (data is kept in volumes)
+# The primary MySQL with shopdb_full runs in WSL on :3306, not here.
+name: marketnest
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports: ["9200:9200"]
+    volumes: [esdata:/usr/share/elasticsearch/data]
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      retries: 30
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.15.3
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      # needed for alerting rules (T09); any fixed 32+ character string
+      - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=marketnest-g11-kibana-rules-key-2026
+    ports: ["5601:5601"]
+    depends_on:
+      elasticsearch: { condition: service_healthy }
+    mem_limit: 1g
+
+  mysql-replica:
+    profiles: [replica]
+    image: mysql:8.4
+    command: >
+      --server-id=2 --gtid-mode=ON --enforce-gtid-consistency=ON
+      --read-only=ON --super-read-only=ON --innodb-buffer-pool-size=512M
+    environment:
+      MYSQL_ROOT_PASSWORD: replica
+    ports: ["3307:3306"]
+    volumes: [replica:/var/lib/mysql]
+    mem_limit: 1536m
+
+  mysql-shard2:
+    profiles: [shard]
+    image: mysql:8.4
+    command: --innodb-buffer-pool-size=512M
+    environment:
+      MYSQL_ROOT_PASSWORD: shard
+      MYSQL_DATABASE: shopdb_shard2
+    ports: ["3308:3306"]
+    volumes: [shard2:/var/lib/mysql]
+    mem_limit: 1536m
+
+volumes:
+  esdata:
+  replica:
+  shard2:
