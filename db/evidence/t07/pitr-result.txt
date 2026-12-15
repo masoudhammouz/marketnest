@@ -1,0 +1,9 @@
+PITR drill on shopdb_full, 2026-12-15 11:14:54
+backup: shopdb_full-20261215-111252.sql.gz, taken at binlog binlog.000008:109897
+after the 3 legitimate edits: total price of store 1 = 96047.19 (was 96044.19)
+mistake at 2026-12-15 11:14:54: every product of store 1 now costs 0
+the mistake starts at binlog.000008:110680 -> replay must stop there
+restored products from the backup in 44s (this is last night's state: the 3 edits are not in it yet)
+replayed the binlog in 0s (0 events on tables not restored were skipped)
+RECOVERED: total price 96047.19 = the value just before the mistake; the 3 edits made after the backup are kept.
+RPO = 0 (no committed change lost). Time to recover this table: 44s (restore 44s + replay 0s + fix 0s).

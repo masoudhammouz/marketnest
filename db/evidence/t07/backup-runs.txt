@@ -1,0 +1,1 @@
+2026-12-15 11:14:27  shopdb_full  95s  2.2G  binlog.000008:109897  shopdb_full-20261215-111252.sql.gz
