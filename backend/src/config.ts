@@ -29,6 +29,13 @@ export const config = {
     secret: required('JWT_SECRET', process.env.NODE_ENV === 'production' ? undefined : 'dev-only-change-me'),
     expiresIn: process.env.JWT_EXPIRES_IN ?? '2h',
   },
+  // Product search: SEARCH_ENGINE=es sends /api/catalog/search to Elasticsearch (with a fallback to MySQL FULLTEXT)
+  search: {
+    engine: process.env.SEARCH_ENGINE === 'es' ? ('es' as const) : ('mysql' as const),
+    esUrl: (process.env.ES_URL ?? 'http://localhost:9200').replace(/\/+$/, ''),
+    index: process.env.ES_PRODUCTS_INDEX ?? 'mn-products', // an alias: es-sync builds a new index and switches it in
+    timeoutMs: Number(process.env.ES_TIMEOUT_MS ?? 2000),
+  },
   auth: {
     bcryptCost: Number(process.env.BCRYPT_COST ?? 10),
     maxFailedLogins: 5,
