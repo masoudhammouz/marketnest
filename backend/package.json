@@ -20,7 +20,11 @@
     "full:test": "tsx scripts/smoke-test.ts --full && tsx scripts/smoke-catalog.ts --full && tsx scripts/smoke-orders.ts --full && tsx scripts/smoke-merchant.ts --full",
     "speed": "tsx scripts/speed-check.ts",
     "full:speed": "tsx scripts/speed-check.ts --full",
-    "full:monitor": "tsx scripts/monitor.ts --full"
+    "full:monitor": "tsx scripts/monitor.ts --full",
+    "es-sync": "tsx scripts/es-sync.ts",
+    "full:es-sync": "tsx scripts/es-sync.ts --full",
+    "search-compare": "tsx scripts/search-compare.ts",
+    "full:search-compare": "tsx scripts/search-compare.ts --full"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

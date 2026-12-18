@@ -54,4 +54,9 @@ are reported here. After migration 004 is applied, run this from `backend/`:
 `npx tsx scripts/explain.ts section2` (it writes `db/explain/section2-results.txt`).
 
 ## Later
-Redis cache for categories and popular pages; Elasticsearch for search.
+Redis cache for categories and popular pages.
+
+## Search on Elasticsearch (bonus)
+`SEARCH_ENGINE=es` sends `/api/catalog/search` to Elasticsearch and falls back to the MySQL FULLTEXT
+search above when Elasticsearch is down. Same parameters, response and keyset paging. Details,
+commands and the MySQL-vs-Elasticsearch measurements: `db/evidence/es/`.

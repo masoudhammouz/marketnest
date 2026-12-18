@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { pool, type Row } from '../db/pool.js';
 import { HttpError } from '../lib/errors.js';
+import { search, searchWords } from '../services/productSearch.js';
 
 // Section 2: store directory, catalogue and search. Public (visitors included) and read-only.
 // Rules for every query here: stores are read through `active_stores` (suspended stores vanish),
@@ -22,16 +23,6 @@ function page(rows: Row[], n: number) {
 
 /** %, _ and \ typed by the visitor are ordinary characters, not LIKE wildcards. */
 const likeContains = (s: string) => `%${s.replace(/[%_\\]/g, '\\$&')}%`;
-
-/**
- * "oak desk!" → "+oak* +desk*": every word required, matched as a word prefix.
- * Only letters and digits survive, so boolean-mode operators typed by the visitor have no effect.
- * Words under 3 characters are dropped (InnoDB's default innodb_ft_min_token_size is 3).
- */
-function booleanQuery(q: string): string {
-  const words = q.match(/[\p{L}\p{N}]+/gu) ?? [];
-  return words.filter((w) => w.length >= 3).map((w) => `+${w}*`).join(' ');
-}
 
 async function findStore(slug: string) {
   const [rows] = await pool.execute<Row[]>(
@@ -115,22 +106,13 @@ catalogRouter.get('/products/:id', async (req, res) => {
 });
 
 // ---------- Search across all stores ----------
+// MySQL FULLTEXT by default; SEARCH_ENGINE=es uses Elasticsearch (see services/productSearch.ts).
 const searchQuery = z.object({ q: z.string().trim().min(1).max(100), category, after, limit });
 
 catalogRouter.get('/search', async (req, res) => {
   const f = searchQuery.parse(req.query);
-  const match = booleanQuery(f.q);
-  if (!match) throw new HttpError(400, 'Type at least 3 letters or digits', 'short_query');
-  const where = ['MATCH(p.title) AGAINST (? IN BOOLEAN MODE)', 'p.is_active = 1', 'p.id > ?'];
-  const args: (string | number)[] = [match, f.after];
-  if (f.category) { where.push('p.category = ?'); args.push(f.category); }
-  const [rows] = await pool.query<Row[]>(
-    `SELECT p.id, p.title, p.category, p.price, p.stock_qty AS stockQty,
-            s.name AS storeName, s.slug AS storeSlug, s.currency
-     FROM products p JOIN active_stores s ON s.id = p.store_id   -- ftx_products_title
-     WHERE ${where.join(' AND ')}
-     ORDER BY p.id LIMIT ?`,
-    [...args, f.limit + 1],
-  );
-  res.json(page(rows, f.limit));
+  if (!searchWords(f.q).length) throw new HttpError(400, 'Type at least 3 letters or digits', 'short_query');
+  const { engine, ...result } = await search(f);
+  res.set('X-Search-Engine', engine); // which engine answered: shown in the browser's Network tab
+  res.json(result);
 });
