@@ -1,0 +1,78 @@
+===== #1: 52 calls, 1037.58 s total, avg 19953.5 ms =====
+SELECT /*+ MAX_EXECUTION_TIME(20000) */ id, event_type, product_id, occurred_at FROM events WHERE session_id = '105501ac8e44d1ed39bbd2558593b14d' ORDER BY occurred_at
+
+-> Sort: `events`.occurred_at  (cost=4.48e+6 rows=43.8e+6) (actual time=20001..20001 rows=0 loops=1)
+    -> Filter: (`events`.session_id = '105501ac8e44d1ed39bbd2558593b14d')  (cost=4.48e+6 rows=43.8e+6) (actual time=13372..20000 rows=5 loops=1)
+        -> Table scan on events  (cost=4.48e+6 rows=43.8e+6) (actual time=1.96..17882 rows=41.7e+6 loops=1)
+
+
+===== #2: 89 calls, 467.03 s total, avg 5247.6 ms =====
+SELECT /*+ MAX_EXECUTION_TIME(20000) */ id, store_id, status, total, created_at FROM orders WHERE order_number = 'S026-00027669'
+
+-> Filter: (orders.order_number = 'S026-00027669')  (cost=619158 rows=580622) (actual time=3080..4666 rows=1 loops=1)
+    -> Table scan on orders  (cost=619158 rows=5.81e+6) (actual time=1.7..4330 rows=6e+6 loops=1)
+
+
+===== #3: 18 calls, 360.47 s total, avg 20026.3 ms =====
+SELECT /*+ MAX_EXECUTION_TIME (?) */ `event_type` , COUNT ( * ) FROM EVENTS WHERE `store_id` = ? AND `occurred_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) GROUP BY `event_type`
+
+not run: performance_schema kept no example of this statement.
+
+===== #4: 17 calls, 340.24 s total, avg 20014.0 ms =====
+SELECT /*+ MAX_EXECUTION_TIME (?) */ COUNT ( DISTINCTROW `session_id` ) FROM EVENTS WHERE `product_id` = ? AND `event_type` = ?
+
+not run: performance_schema kept no example of this statement.
+
+===== #5: 5 calls, 100.04 s total, avg 20007.5 ms =====
+SELECT /*+ MAX_EXECUTION_TIME (?) */ COUNT ( * ) FROM EVENTS `e` WHERE `e` . `store_id` = ? AND `e` . `event_type` = ? AND `e` . `occurred_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) AND NOT EXISTS ( SELECT ? FROM EVENTS `x` WHERE `x` . `session_id` = `e` . `session_id` AND `x` . `event_type` = ? )
+
+not run: performance_schema kept no example of this statement.
+
+===== #6: 16 calls, 75.55 s total, avg 4722.1 ms =====
+SELECT /*+ MAX_EXECUTION_TIME(20000) */ DATE(created_at) AS d, COUNT(*) AS orders_, SUM(total) AS revenue FROM orders WHERE created_at >= DATE_SUB('2026-09-13 00:00:00', INTERVAL 8 DAY) AND status IN ('paid','fulfilled','shipped','delivered') GROUP BY d ORDER BY d
+
+-> Sort: d  (actual time=1299..1299 rows=8 loops=1)
+    -> Table scan on <temporary>  (actual time=1299..1299 rows=8 loops=1)
+        -> Aggregate using temporary table  (actual time=1299..1299 rows=8 loops=1)
+            -> Filter: ((orders.created_at >= <cache>(('2026-09-13 00:00:00' - interval 8 day))) and (orders.`status` in ('paid','fulfilled','shipped','delivered')))  (cost=591873 rows=967607) (actual time=1249..1280 rows=70743 loops=1)
+                -> Table scan on orders  (cost=591873 rows=5.81e+6) (actual time=0.761..1043 rows=6e+6 loops=1)
+
+
+===== #7: 30 calls, 13.0 s total, avg 433.3 ms =====
+SELECT /*+ MAX_EXECUTION_TIME(20000) */ p.id, p.title, SUM(oi.quantity) AS qty FROM orders o JOIN order_items oi ON oi.order_id = o.id JOIN products p ON p.id = oi.product_id WHERE o.store_id = 8 AND o.created_at >= DATE_SUB('2026-09-13 00:00:00', INTERVAL 17 DAY) GROUP BY p.id, p.title ORDER BY qty DESC LIMIT 10
+
+-> Limit: 10 row(s)  (actual time=105..105 rows=10 loops=1)
+    -> Sort: qty DESC, limit input to 10 row(s) per chunk  (actual time=105..105 rows=10 loops=1)
+        -> Table scan on <temporary>  (actual time=105..105 rows=934 loops=1)
+            -> Aggregate using temporary table  (actual time=105..105 rows=934 loops=1)
+                -> Nested loop inner join  (cost=22308 rows=9763) (actual time=1.81..93.2 rows=9822 loops=1)
+                    -> Nested loop inner join  (cost=11569 rows=9763) (actual time=0.659..81.4 rows=9822 loops=1)
+                        -> Filter: ((o.store_id = 8) and (o.created_at >= <cache>(('2026-09-13 00:00:00' - interval 17 day))))  (cost=830 rows=4102) (actual time=0.0564..1.84 rows=4102 loops=1)
+                            -> Covering index range scan on o using ix_orders_store_created over (store_id = 8 AND '2026-08-27 00:00:00' <= created_at)  (cost=830 rows=4102) (actual time=0.0541..1.25 rows=4102 loops=1)
+                        -> Index lookup on oi using fk_items_order (order_id=o.id)  (cost=2.38 rows=2.38) (actual time=0.0185..0.0192 rows=2.39 loops=4102)
+                    -> Single-row index lookup on p using PRIMARY (id=oi.product_id)  (cost=1 rows=1) (actual time=0.00108..0.0011 rows=1 loops=9822)
+
+
+===== #8: 33 calls, 8.52 s total, avg 258.1 ms =====
+SELECT /*+ MAX_EXECUTION_TIME(20000) */ id, email, first_name, last_name FROM customers WHERE store_id = 9 AND last_name LIKE 'Fra%' LIMIT 20
+
+-> Limit: 20 row(s)  (cost=33692 rows=20) (actual time=25.1..58 rows=20 loops=1)
+    -> Filter: (customers.last_name like 'Fra%')  (cost=33692 rows=9143) (actual time=25.1..58 rows=20 loops=1)
+        -> Index lookup on customers using uq_customers_store_email (store_id=9)  (cost=33692 rows=82296) (actual time=25.1..57.8 rows=2477 loops=1)
+
+
+===== #9: 27 calls, 8.1 s total, avg 299.8 ms =====
+SELECT /*+ MAX_EXECUTION_TIME(20000) */ id, order_number, total, created_at FROM orders WHERE store_id = 3 AND shipping_city = 'Kevintown' ORDER BY created_at DESC LIMIT 50
+
+-> Limit: 50 row(s)  (cost=39402 rows=50) (actual time=2.61..85.9 rows=50 loops=1)
+    -> Filter: (orders.shipping_city = 'Kevintown')  (cost=39402 rows=56492) (actual time=2.61..85.9 rows=50 loops=1)
+        -> Index lookup on orders using ix_orders_store_created (store_id=3) (reverse)  (cost=39402 rows=564920) (actual time=1.07..84.3 rows=39201 loops=1)
+
+
+===== #10: 130 calls, 4.4 s total, avg 33.8 ms =====
+SELECT /*+ MAX_EXECUTION_TIME(20000) */ id, order_number, status, total, created_at FROM orders WHERE store_id = 2 ORDER BY created_at DESC LIMIT 20
+
+-> Limit: 20 row(s)  (cost=87280 rows=20) (actual time=0.899..0.904 rows=20 loops=1)
+    -> Index lookup on orders using ix_orders_store_created (store_id=2) (reverse)  (cost=87280 rows=535274) (actual time=0.898..0.902 rows=20 loops=1)
+
+

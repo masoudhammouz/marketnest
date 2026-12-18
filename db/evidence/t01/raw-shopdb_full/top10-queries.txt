@@ -1,0 +1,42 @@
+The 10 slowest query shapes on shopdb_full (ranked by total time), for index design (T02)
+
+#1  tables: EVENTS
+    52 calls, total 1037.58 s, avg 19953.5 ms, p95 20893.0 ms, examined 26,567,995 rows per 0 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ `id` , `event_type` , `product_id` , `occurred_at` FROM EVENTS WHERE `session_id` = ? ORDER BY `occurred_at`
+
+#2  tables: orders
+    89 calls, total 467.03 s, avg 5247.6 ms, p95 9120.1 ms, examined 6,000,009 rows per 1 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ `id` , `store_id` , STATUS , `total` , `created_at` FROM `orders` WHERE `order_number` = ?
+
+#3  tables: EVENTS
+    18 calls, total 360.47 s, avg 20026.3 ms, p95 20893.0 ms, examined 28,836,371 rows per 0 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ `event_type` , COUNT ( * ) FROM EVENTS WHERE `store_id` = ? AND `occurred_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) GROUP BY `event_type`
+
+#4  tables: EVENTS
+    17 calls, total 340.24 s, avg 20014.0 ms, p95 20893.0 ms, examined 25,726,536 rows per 0 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ COUNT ( DISTINCTROW `session_id` ) FROM EVENTS WHERE `product_id` = ? AND `event_type` = ?
+
+#5  tables: EVENTS
+    5 calls, total 100.04 s, avg 20007.5 ms, p95 20893.0 ms, examined 19,272,464 rows per 0 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ COUNT ( * ) FROM EVENTS `e` WHERE `e` . `store_id` = ? AND `e` . `event_type` = ? AND `e` . `occurred_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) AND NOT EXISTS ( SELECT ? FROM EVENTS `x` WHERE `x` . `session_id` = `e` . `session_id` AND `x` . `event_type` = ? )
+
+#6  tables: orders
+    16 calls, total 75.55 s, avg 4722.1 ms, p95 10964.8 ms, examined 6,000,026 rows per 17 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ DATE ( `created_at` ) AS `d` , COUNT ( * ) AS `orders_` , SUM ( `total` ) AS `revenue` FROM `orders` WHERE `created_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) AND STATUS IN (...) GROUP BY `d` ORDER BY `d`
+
+#7  tables: order_items, orders, products
+    30 calls, total 13.0 s, avg 433.3 ms, p95 1905.5 ms, examined 25,505 rows per 10 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ `p` . `id` , `p` . `title` , SUM ( `oi` . `quantity` ) AS `qty` FROM `orders` `o` JOIN `order_items` `oi` ON `oi` . `order_id` = `o` . `id` JOIN `products` `p` ON `p` . `id` = `oi` . `product_id` WHERE `o` . `store_id` = ? AND `o` . `created_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) GROUP BY `p` . `id` , `p` . `title` ORDER BY `qty` DESC LIMIT ?
+
+#8  tables: customers
+    33 calls, total 8.52 s, avg 258.1 ms, p95 1380.4 ms, examined 3,565 rows per 19 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ `id` , `email` , `first_name` , `last_name` FROM `customers` WHERE `store_id` = ? AND `last_name` LIKE ? LIMIT ?
+
+#9  tables: orders
+    27 calls, total 8.1 s, avg 299.8 ms, p95 912.0 ms, examined 27,419 rows per 47 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ `id` , `order_number` , `total` , `created_at` FROM `orders` WHERE `store_id` = ? AND `shipping_city` = ? ORDER BY `created_at` DESC LIMIT ?
+
+#10  tables: orders
+    130 calls, total 4.4 s, avg 33.8 ms, p95 109.6 ms, examined 20 rows per 20 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ `id` , `order_number` , STATUS , `total` , `created_at` FROM `orders` WHERE `store_id` = ? ORDER BY `created_at` DESC LIMIT ?
+
