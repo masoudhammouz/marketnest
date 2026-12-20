@@ -1,6 +1,6 @@
 # Local services for the final demo (Docker Desktop). Run from the repo root:
 #   docker compose up -d                       Elasticsearch + Kibana
-#   docker compose --profile replica up -d     + MySQL replica on :3307 (T08, Abdulrahman)
+#   docker compose --profile replica up -d     + isolated T08 primary (:3309) and replica (:3307)
 #   docker compose --profile shard up -d       + second shard on :3308 (T06 bonus, Saif)
 #   docker compose down                        stop everything (data is kept in volumes)
 # The primary MySQL with shopdb_full runs in WSL on :3306, not here.
@@ -32,12 +32,25 @@ services:
       elasticsearch: { condition: service_healthy }
     mem_limit: 1g
 
+  mysql-primary:
+    profiles: [replica]
+    image: mysql:8.4
+    command: >
+      --server-id=1 --gtid-mode=ON --enforce-gtid-consistency=ON
+      --log-bin=mysql-bin --binlog-format=ROW --innodb-buffer-pool-size=512M
+    environment:
+      MYSQL_ROOT_PASSWORD: primary
+    ports: ["3309:3306"]
+    volumes: [primary:/var/lib/mysql]
+    mem_limit: 1536m
+
   mysql-replica:
     profiles: [replica]
     image: mysql:8.4
     command: >
       --server-id=2 --gtid-mode=ON --enforce-gtid-consistency=ON
-      --read-only=ON --super-read-only=ON --innodb-buffer-pool-size=512M
+      --log-bin=mysql-bin --binlog-format=ROW --relay-log=relay-bin
+      --read-only=ON --innodb-buffer-pool-size=512M
     environment:
       MYSQL_ROOT_PASSWORD: replica
     ports: ["3307:3306"]
@@ -57,5 +70,6 @@ services:
 
 volumes:
   esdata:
+  primary:
   replica:
   shard2:
