@@ -1,0 +1,44 @@
+=== shopdb_full_t08 replication status — 2026-12-20T16:17:18Z
+Runtime: Docker Compose primary and replica
+                  Source_Host: mysql-primary
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: 0
+                Last_IO_Error:
+               Last_SQL_Error:
+             Source_Server_Id: 1
+                    SQL_Delay: 0
+          SQL_Remaining_Delay: NULL
+           Retrieved_Gtid_Set: bfc4ffb1-fc90-11f1-8e1b-d2005603ca0e:1-28
+            Executed_Gtid_Set: bfa5023f-fc90-11f1-b4b9-4ef295f05945:1-5,
+                Auto_Position: 1
++-----------+------+-----------+
+| server_id | gtid | read_only |
++-----------+------+-----------+
+|         1 | ON   |         0 |
++-----------+------+-----------+
++-----------+------+-----------------+
+| server_id | gtid | super_read_only |
++-----------+------+-----------------+
+|         2 | ON   |               1 |
++-----------+------+-----------------+
+Primary seed counts:
++------------+---------------+
+| table_name | rows_in_slice |
++------------+---------------+
+| tenants    |             1 |
+| stores     |             1 |
+| products   |          2544 |
+| customers  |           990 |
+| orders     |          1000 |
++------------+---------------+
+Replica seed counts:
++------------+---------------+
+| table_name | rows_in_slice |
++------------+---------------+
+| tenants    |             1 |
+| stores     |             1 |
+| products   |          2544 |
+| customers  |           990 |
+| orders     |          1000 |
++------------+---------------+

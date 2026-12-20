@@ -1,0 +1,27 @@
+T08 shopdb_full — 2026-12-20T16:17:03Z
+Runtime: Docker Compose primary and replica
+16:17:04 | primary=0 | replica=0 | row_backlog=0 | Seconds_Behind_Source=0 | SQL_Remaining_Delay=NULL
+16:17:05 | primary=100 | replica=0 | row_backlog=100 | Seconds_Behind_Source=1 | SQL_Remaining_Delay=5
+16:17:07 | primary=200 | replica=0 | row_backlog=200 | Seconds_Behind_Source=2 | SQL_Remaining_Delay=4
+16:17:08 | primary=300 | replica=0 | row_backlog=300 | Seconds_Behind_Source=4 | SQL_Remaining_Delay=2
+16:17:10 | primary=400 | replica=0 | row_backlog=400 | Seconds_Behind_Source=6 | SQL_Remaining_Delay=2
+16:17:12 | primary=500 | replica=100 | row_backlog=400 | Seconds_Behind_Source=8 | SQL_Remaining_Delay=0
+16:17:14 | primary=600 | replica=200 | row_backlog=400 | Seconds_Behind_Source=8 | SQL_Remaining_Delay=0
+=== Remove the artificial delay and wait for the last primary GTID
+16:17:16 | primary=600 | replica=600 | row_backlog=0 | Seconds_Behind_Source=0 | SQL_Remaining_Delay=NULL
+Peak row backlog: 400; final counts: 600 / 600; lag returned to 0.
+=== Attempt an INSERT on the read-only replica as root
+ERROR 1290 (HY000) at line 1: The MySQL server is running with the --super-read-only option so it cannot execute this statement
+                  Source_Host: mysql-primary
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: 0
+                Last_IO_Error:
+               Last_SQL_Error:
+             Source_Server_Id: 1
+                    SQL_Delay: 0
+          SQL_Remaining_Delay: NULL
+           Retrieved_Gtid_Set: bfc4ffb1-fc90-11f1-8e1b-d2005603ca0e:1-27
+            Executed_Gtid_Set: bfa5023f-fc90-11f1-b4b9-4ef295f05945:1-5,
+                Auto_Position: 1
+PASS: real replication backlog, catch-up to zero, and replica write refused.
