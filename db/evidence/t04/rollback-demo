@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+case "${1:-}" in lab|full) ;; *) echo 'Usage: bash db/evidence/t04/rollback-demo lab|full' >&2; exit 2;; esac
+cd "$root/backend"
+exec node --import tsx scripts/t04-rollback.ts "$1"
