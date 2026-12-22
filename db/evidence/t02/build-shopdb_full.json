@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-21T23:21:38.988Z",
+  "timings": [
+    {
+      "table": "events",
+      "seconds": 1630.9896402999998
+    },
+    {
+      "table": "orders",
+      "seconds": 150.49381279999994
+    },
+    {
+      "table": "customers",
+      "seconds": 12.16856669999985
+    }
+  ]
+}

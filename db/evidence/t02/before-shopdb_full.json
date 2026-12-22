@@ -1,0 +1,173 @@
+{
+  "at": "2026-12-21T22:51:14.295Z",
+  "version": "8.0.46-0ubuntu0.24.04.6",
+  "params": {
+    "session": "578d0382bf6e153525d84d33cf2fab02",
+    "orderNumber": "S027-00028185",
+    "store": 1,
+    "product": 4573,
+    "custStore": 25,
+    "prefix": "Pal",
+    "cityStore": 27,
+    "city": "Carloshaven"
+  },
+  "measures": [
+    {
+      "rank": 1,
+      "ms": 46138.6786,
+      "runs": 1,
+      "rowsExamined": 44000077,
+      "rowsSent": 3,
+      "timedOut": false,
+      "access": "events: ALL, ~43799706 rows",
+      "plan": "(EXPLAIN without ANALYZE: the statement itself takes 46.1 s)\n-> Sort: `events`.occurred_at  (cost=4.47e+6 rows=43.8e+6)\n    -> Filter: (`events`.session_id = '578d0382bf6e153525d84d33cf2fab02')  (cost=4.47e+6 rows=43.8e+6)\n        -> Table scan on events  (cost=4.47e+6 rows=43.8e+6)\n"
+    },
+    {
+      "rank": 2,
+      "ms": 4301.325300000004,
+      "runs": 1,
+      "rowsExamined": 6000009,
+      "rowsSent": 1,
+      "timedOut": false,
+      "access": "orders: ALL, ~5806220 rows",
+      "plan": "-> Filter: (orders.order_number = 'S027-00028185')  (cost=591873 rows=580622) (actual time=904..1483 rows=1 loops=1)\n    -> Table scan on orders  (cost=591873 rows=5.81e+6) (actual time=0.063..1210 rows=6e+6 loops=1)\n"
+    },
+    {
+      "rank": 3,
+      "ms": 9513.212899999999,
+      "runs": 1,
+      "rowsExamined": 44000074,
+      "rowsSent": 7,
+      "timedOut": false,
+      "access": "events: ALL, ~43799706 rows",
+      "plan": "(EXPLAIN without ANALYZE: the statement itself takes 9.5 s)\n-> Table scan on <temporary>\n    -> Aggregate using temporary table\n        -> Filter: ((`events`.store_id = 1) and (`events`.occurred_at >= <cache>(('2026-09-13 00:00:00' - interval 7 day))))  (cost=4.49e+6 rows=1.46e+6)\n            -> Table scan on events  (cost=4.49e+6 rows=43.8e+6)\n"
+    },
+    {
+      "rank": 4,
+      "ms": 10043.085700000003,
+      "runs": 1,
+      "rowsExamined": 44000074,
+      "rowsSent": 1,
+      "timedOut": false,
+      "access": "events: ALL, ~43799706 rows",
+      "plan": "(EXPLAIN without ANALYZE: the statement itself takes 10.0 s)\n-> Aggregate: count(distinct `events`.session_id)  (cost=4.53e+6 rows=1)\n    -> Filter: ((`events`.event_type = 'product_view') and (`events`.product_id = 4573))  (cost=4.46e+6 rows=625710)\n        -> Table scan on events  (cost=4.46e+6 rows=43.8e+6)\n"
+    },
+    {
+      "rank": 5,
+      "ms": 48683.4075,
+      "runs": 1,
+      "rowsExamined": 88004188,
+      "rowsSent": 1,
+      "timedOut": false,
+      "access": "e: ALL, ~43799706 rows; <subquery2>: eq_ref (<auto_distinct_key>), ~1 rows; x: ALL, ~43799706 rows",
+      "plan": "(EXPLAIN without ANALYZE: the statement itself takes 48.7 s)\n-> Aggregate: count(0)  (cost=1.83e+12 rows=1)\n    -> Nested loop antijoin  (cost=913e+9 rows=9.13e+12)\n        -> Filter: ((e.event_type = 'checkout_started') and (e.store_id = 1) and (e.occurred_at >= <cache>(('2026-09-13 00:00:00' - interval 3 day))))  (cost=4.52e+6 rows=208549)\n            -> Table scan on e  (cost=4.52e+6 rows=43.8e+6)\n        -> Single-row index lookup on <subquery2> using <auto_distinct_key> (session_id=e.session_id)  (cost=8.9e+6..8.9e+6 rows=1)\n            -> Materialize with deduplication  (cost=8.9e+6..8.9e+6 rows=43.8e+6)\n                -> Filter: (x.session_id is not null)  (cost=4.52e+6 rows=43.8e+6)\n                    -> Filter: (x.event_type = 'order_placed')  (cost=4.52e+6 rows=43.8e+6)\n                        -> Table scan on x  (cost=4.52e+6 rows=43.8e+6)\n"
+    },
+    {
+      "rank": 6,
+      "ms": 3330.4525999999896,
+      "runs": 1,
+      "rowsExamined": 6000023,
+      "rowsSent": 14,
+      "timedOut": false,
+      "access": "orders: ALL, ~5806220 rows",
+      "plan": "-> Sort: d  (actual time=1350..1350 rows=14 loops=1)\n    -> Table scan on <temporary>  (actual time=1350..1350 rows=14 loops=1)\n        -> Aggregate using temporary table  (actual time=1350..1350 rows=14 loops=1)\n            -> Filter: ((orders.created_at >= <cache>(('2026-09-13 00:00:00' - interval 14 day))) and (orders.`status` in ('paid','fulfilled','shipped','delivered')))  (cost=591873 rows=967607) (actual time=1262..1317 rows=129255 loops=1)\n                -> Table scan on orders  (cost=591873 rows=5.81e+6) (actual time=0.0588..1061 rows=6e+6 loops=1)\n"
+    },
+    {
+      "rank": 8,
+      "ms": 6.802700000000186,
+      "runs": 5,
+      "rowsExamined": 6851,
+      "rowsSent": 20,
+      "timedOut": false,
+      "access": "customers: ref (uq_customers_store_email), ~28314 rows",
+      "plan": "-> Limit: 20 row(s)  (cost=28451 rows=20) (actual time=0.117..5.98 rows=20 loops=1)\n    -> Filter: (customers.last_name like 'Pal%')  (cost=28451 rows=3146) (actual time=0.116..5.98 rows=20 loops=1)\n        -> Index lookup on customers using uq_customers_store_email (store_id=25)  (cost=28451 rows=28314) (actual time=0.113..5.7 rows=6851 loops=1)\n"
+    },
+    {
+      "rank": 9,
+      "ms": 115.01380000000063,
+      "runs": 5,
+      "rowsExamined": 35206,
+      "rowsSent": 50,
+      "timedOut": false,
+      "access": "orders: ref (ix_orders_store_created), ~89728 rows",
+      "plan": "-> Limit: 50 row(s)  (cost=23335 rows=50) (actual time=4.19..68.4 rows=50 loops=1)\n    -> Filter: (orders.shipping_city = 'Carloshaven')  (cost=23335 rows=8973) (actual time=4.19..68.4 rows=50 loops=1)\n        -> Index lookup on orders using ix_orders_store_created (store_id=27) (reverse)  (cost=23335 rows=89728) (actual time=0.652..67 rows=35206 loops=1)\n"
+    }
+  ],
+  "writes": [
+    {
+      "table": "events",
+      "rows": 20000,
+      "ms": 2052.4121000000014,
+      "rowsPerSec": 9745
+    },
+    {
+      "table": "orders",
+      "rows": 20000,
+      "ms": 2329.3987999999954,
+      "rowsPerSec": 8586
+    }
+  ],
+  "tables": [
+    {
+      "table": "customers",
+      "rows": 1488911,
+      "dataMb": 170.71875,
+      "indexMb": 115
+    },
+    {
+      "table": "events",
+      "rows": 43758925,
+      "dataMb": 4254,
+      "indexMb": 0
+    },
+    {
+      "table": "orders",
+      "rows": 5960963,
+      "dataMb": 703,
+      "indexMb": 600.140625
+    }
+  ],
+  "indexSizes": [
+    {
+      "table": "customers",
+      "index": "PRIMARY",
+      "mb": 170.7188
+    },
+    {
+      "table": "customers",
+      "index": "uq_customers_store_email",
+      "mb": 115
+    },
+    {
+      "table": "events",
+      "index": "PRIMARY",
+      "mb": 4254
+    },
+    {
+      "table": "orders",
+      "index": "PRIMARY",
+      "mb": 703
+    },
+    {
+      "table": "orders",
+      "index": "fk_orders_customer",
+      "mb": 211
+    },
+    {
+      "table": "orders",
+      "index": "ix_orders_store",
+      "mb": 115.6719
+    },
+    {
+      "table": "orders",
+      "index": "ix_orders_store_created",
+      "mb": 150.7656
+    },
+    {
+      "table": "orders",
+      "index": "ix_orders_store_status",
+      "mb": 122.7031
+    }
+  ],
+  "duplicates": 0
+}
