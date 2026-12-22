@@ -119,7 +119,7 @@ erDiagram
     ENUM device
     CHAR country_code
     JSON properties
-    DATETIME occurred_at
+    DATETIME occurred_at PK "partition key, monthly"
   }
   APP_USERS {
     BIGINT id PK
@@ -182,4 +182,4 @@ erDiagram
 
 Composite unique keys include `products(store_id, sku)`, `customers(store_id, email)`, and `customer_links(store_id, customer_id)`. A customer belongs to one store; a platform shopper can link to one customer row per store. `schema_migrations` tracks applied DDL and `active_stores` is a view of stores whose moderation status allows browsing.
 
-The shared schema places `tenant_id` on tenant-owned rows and `store_id` on store-scoped rows. Order lines and payments derive the store through `order_id`; global identities and the migration ledger are platform-level. Merchant APIs derive tenant scope from signed-in membership. Store/tenant-leading indexes (for example, `ix_orders_store_created`, `ix_orders_store_status`, `ix_products_store_category`) efficiently constrain marketplace queries, while shopper-specific keys use `user_id` and direct PK/FK lookups. The audit and event tables keep logical IDs without foreign-key checks for append-heavy logging. Cross-tenant consistency on denormalized identifiers is enforced by the application's scoped queries and writes.
+The shared schema places `tenant_id` on tenant-owned rows and `store_id` on store-scoped rows. Order lines and payments derive the store through `order_id`; global identities and the migration ledger are platform-level. Merchant APIs derive tenant scope from signed-in membership. Store/tenant-leading indexes (for example, `ix_orders_store_created`, `ix_orders_store_status`, `ix_products_store_category`) efficiently constrain marketplace queries, while shopper-specific keys use `user_id` and direct PK/FK lookups. The audit and event tables keep logical IDs without foreign-key checks for append-heavy logging. Since T06, `events` is partitioned by month on `occurred_at` (33 partitions), so its primary key is `(id, occurred_at)`; its T02 indexes are local to each partition. Cross-tenant consistency on denormalized identifiers is enforced by the application's scoped queries and writes.

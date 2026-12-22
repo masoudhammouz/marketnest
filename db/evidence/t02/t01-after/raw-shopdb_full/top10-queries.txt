@@ -1,0 +1,42 @@
+The 10 slowest query shapes on shopdb_full (ranked by total time), for index design (T02)
+
+#1  tables: orders
+    2,584 calls, total 561.73 s, avg 217.4 ms, p95 363.1 ms, examined 194,464 rows per 18 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ DATE ( `created_at` ) AS `d` , COUNT ( * ) AS `orders_` , SUM ( `total` ) AS `revenue` FROM `orders` WHERE `created_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) AND STATUS IN (...) GROUP BY `d` ORDER BY `d`
+
+#2  tables: EVENTS
+    1,315 calls, total 530.59 s, avg 403.5 ms, p95 1584.9 ms, examined 2,655 rows per 1 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ COUNT ( * ) FROM EVENTS `e` WHERE `e` . `store_id` = ? AND `e` . `event_type` = ? AND `e` . `occurred_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) AND NOT EXISTS ( SELECT ? FROM EVENTS `x` WHERE `x` . `session_id` = `e` . `session_id` AND `x` . `event_type` = ? )
+
+#3  tables: order_items, orders, products
+    5,335 calls, total 437.53 s, avg 82.0 ms, p95 363.1 ms, examined 32,253 rows per 10 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ `p` . `id` , `p` . `title` , SUM ( `oi` . `quantity` ) AS `qty` FROM `orders` `o` JOIN `order_items` `oi` ON `oi` . `order_id` = `o` . `id` JOIN `products` `p` ON `p` . `id` = `oi` . `product_id` WHERE `o` . `store_id` = ? AND `o` . `created_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) GROUP BY `p` . `id` , `p` . `title` ORDER BY `qty` DESC LIMIT ?
+
+#4  tables: EVENTS
+    15,965 calls, total 314.56 s, avg 19.7 ms, p95 30.2 ms, examined 0 rows per 0 returned
+    INSERT INTO EVENTS ( `tenant_id` , `store_id` , `customer_id` , `session_id` , `event_type` , `product_id` , `order_id` , `device` , `country_code` , `properties` , `occurred_at` ) VALUES (...)
+
+#5  tables: orders
+    10,728 calls, total 118.96 s, avg 11.1 ms, p95 47.9 ms, examined 4,780 rows per 1 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ COUNT ( * ) , SUM ( `total` ) , AVG ( `total` ) FROM `orders` WHERE `store_id` = ? AND `created_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY )
+
+#6  tables: orders
+    13,380 calls, total 111.06 s, avg 8.3 ms, p95 26.3 ms, examined 1,703 rows per 46 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ `id` , `order_number` , `total` , `created_at` FROM `orders` WHERE `store_id` = ? AND STATUS = ? AND `created_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) ORDER BY `created_at` DESC LIMIT ?
+
+#7  tables: EVENTS
+    2,684 calls, total 55.45 s, avg 20.7 ms, p95 100.0 ms, examined 17,249 rows per 7 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ `event_type` , COUNT ( * ) FROM EVENTS WHERE `store_id` = ? AND `occurred_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) GROUP BY `event_type`
+
+#8  tables: orders
+    23,969 calls, total 31.18 s, avg 1.3 ms, p95 1.7 ms, examined 20 rows per 20 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ `id` , `order_number` , STATUS , `total` , `created_at` FROM `orders` WHERE `store_id` = ? ORDER BY `created_at` DESC LIMIT ?
+
+#9  tables: order_items, products
+    37,337 calls, total 29.31 s, avg 0.8 ms, p95 2.4 ms, examined 5 rows per 2 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ `oi` . `id` , `oi` . `quantity` , `oi` . `unit_price` , `oi` . `line_total` , `p` . `title` , `p` . `sku` FROM `order_items` `oi` JOIN `products` `p` ON `p` . `id` = `oi` . `product_id` WHERE `oi` . `order_id` = ?
+
+#10  tables: EVENTS
+    2,720 calls, total 26.54 s, avg 9.8 ms, p95 21.9 ms, examined 261 rows per 1 returned
+    SELECT /*+ MAX_EXECUTION_TIME (?) */ COUNT ( DISTINCTROW `session_id` ) FROM EVENTS WHERE `product_id` = ? AND `event_type` = ?
+

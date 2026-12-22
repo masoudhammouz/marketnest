@@ -106,6 +106,7 @@ CREATE TABLE `customers` (
   `created_at` datetime NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_customers_store_email` (`store_id`,`email`),
+  KEY `ix_customers_store_last_name` (`store_id`,`last_name`),
   CONSTRAINT `fk_customers_store` FOREIGN KEY (`store_id`) REFERENCES `stores` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -124,8 +125,45 @@ CREATE TABLE `events` (
   `country_code` char(2) NOT NULL,
   `properties` json DEFAULT NULL,
   `occurred_at` datetime(3) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  PRIMARY KEY (`id`,`occurred_at`),
+  KEY `ix_events_product_type_session` (`product_id`,`event_type`,`session_id`),
+  KEY `ix_events_session_type_time` (`session_id`,`event_type`,`occurred_at`),
+  KEY `ix_events_store_time_type` (`store_id`,`occurred_at`,`event_type`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+/*!50500 PARTITION BY RANGE  COLUMNS(occurred_at)
+(PARTITION p202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+ PARTITION p202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+ PARTITION p202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+ PARTITION p202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+ PARTITION p202412 VALUES LESS THAN ('2025-01-01') ENGINE = InnoDB,
+ PARTITION p202501 VALUES LESS THAN ('2025-02-01') ENGINE = InnoDB,
+ PARTITION p202502 VALUES LESS THAN ('2025-03-01') ENGINE = InnoDB,
+ PARTITION p202503 VALUES LESS THAN ('2025-04-01') ENGINE = InnoDB,
+ PARTITION p202504 VALUES LESS THAN ('2025-05-01') ENGINE = InnoDB,
+ PARTITION p202505 VALUES LESS THAN ('2025-06-01') ENGINE = InnoDB,
+ PARTITION p202506 VALUES LESS THAN ('2025-07-01') ENGINE = InnoDB,
+ PARTITION p202507 VALUES LESS THAN ('2025-08-01') ENGINE = InnoDB,
+ PARTITION p202508 VALUES LESS THAN ('2025-09-01') ENGINE = InnoDB,
+ PARTITION p202509 VALUES LESS THAN ('2025-10-01') ENGINE = InnoDB,
+ PARTITION p202510 VALUES LESS THAN ('2025-11-01') ENGINE = InnoDB,
+ PARTITION p202511 VALUES LESS THAN ('2025-12-01') ENGINE = InnoDB,
+ PARTITION p202512 VALUES LESS THAN ('2026-01-01') ENGINE = InnoDB,
+ PARTITION p202601 VALUES LESS THAN ('2026-02-01') ENGINE = InnoDB,
+ PARTITION p202602 VALUES LESS THAN ('2026-03-01') ENGINE = InnoDB,
+ PARTITION p202603 VALUES LESS THAN ('2026-04-01') ENGINE = InnoDB,
+ PARTITION p202604 VALUES LESS THAN ('2026-05-01') ENGINE = InnoDB,
+ PARTITION p202605 VALUES LESS THAN ('2026-06-01') ENGINE = InnoDB,
+ PARTITION p202606 VALUES LESS THAN ('2026-07-01') ENGINE = InnoDB,
+ PARTITION p202607 VALUES LESS THAN ('2026-08-01') ENGINE = InnoDB,
+ PARTITION p202608 VALUES LESS THAN ('2026-09-01') ENGINE = InnoDB,
+ PARTITION p202609 VALUES LESS THAN ('2026-10-01') ENGINE = InnoDB,
+ PARTITION p202610 VALUES LESS THAN ('2026-11-01') ENGINE = InnoDB,
+ PARTITION p202611 VALUES LESS THAN ('2026-12-01') ENGINE = InnoDB,
+ PARTITION p202612 VALUES LESS THAN ('2027-01-01') ENGINE = InnoDB,
+ PARTITION p202701 VALUES LESS THAN ('2027-02-01') ENGINE = InnoDB,
+ PARTITION p202702 VALUES LESS THAN ('2027-03-01') ENGINE = InnoDB,
+ PARTITION p202703 VALUES LESS THAN ('2027-04-01') ENGINE = InnoDB,
+ PARTITION pmax VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB) */;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
@@ -165,10 +203,13 @@ CREATE TABLE `orders` (
   `created_at` datetime NOT NULL,
   `updated_at` datetime NOT NULL,
   PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_orders_number` (`order_number`),
   KEY `fk_orders_customer` (`customer_id`),
   KEY `ix_orders_store` (`store_id`),
   KEY `ix_orders_store_created` (`store_id`,`created_at`),
   KEY `ix_orders_store_status` (`store_id`,`status`),
+  KEY `ix_orders_created_status_total` (`created_at`,`status`,`total`),
+  KEY `ix_orders_store_city_created` (`store_id`,`shipping_city`,`created_at`),
   CONSTRAINT `fk_orders_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`),
   CONSTRAINT `fk_orders_store` FOREIGN KEY (`store_id`) REFERENCES `stores` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

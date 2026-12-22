@@ -1,0 +1,68 @@
+T06 partitioning of shopdb.events — 2026-12-21T22:40:39Z
+
+=== Size of events before
++---------------+---------+----------+
+| rows_estimate | data_mb | index_mb |
++---------------+---------+----------+
+|        875357 |      86 |      138 |
++---------------+---------+----------+
+first event month 2024-09-01, partitions up to 2026-12-01, max id 880000
+
+=== 1. Create the empty partitioned table events_p
+events_p created with 29 partitions
+
+=== 2. Copy the rows in chunks of 250000 ids
+   28%  id 250000 of 880000  (2 s elapsed, ~0 min left)
+   56%  id 500000 of 880000  (3 s elapsed, ~0 min left)
+   85%  id 750000 of 880000  (4 s elapsed, ~0 min left)
+  100%  id 880000 of 880000  (5 s elapsed, ~0 min left)
+copied in 5 s
+
+=== 3. Build the secondary indexes on events_p
+ADD INDEX ix_events_product_type_session (product_id,event_type,session_id), ADD INDEX ix_events_session_type_time (session_id,event_type,occurred_at), ADD INDEX ix_events_store_time_type (store_id,occurred_at,event_type)
+indexes built in 4 s
+
+=== 4. Catch up, verify, swap
+events:   880000 rows, max id 880000
+events_p: 880000 rows, max id 880000
+swapped: events is now partitioned; the original is events_old
+
+=== Rows per partition (estimates from InnoDB statistics)
++----------------+------------+
+| PARTITION_NAME | TABLE_ROWS |
++----------------+------------+
+| p202409        |      26041 |
+| p202410        |      27468 |
+| p202411        |      32447 |
+| p202412        |      33451 |
+| p202501        |      29609 |
+| p202502        |      26235 |
+| p202503        |      33116 |
+| p202504        |      30988 |
+| p202505        |      32935 |
+| p202506        |      32019 |
+| p202507        |      34454 |
+| p202508        |      35193 |
+| p202509        |      34539 |
+| p202510        |      35996 |
+| p202511        |      44870 |
+| p202512        |      43362 |
+| p202601        |      38644 |
+| p202602        |      35343 |
+| p202603        |      43495 |
+| p202604        |      39742 |
+| p202605        |      42224 |
+| p202606        |      39791 |
+| p202607        |      42665 |
+| p202608        |      43348 |
+| p202609        |      17194 |
+| p202610        |          0 |
+| p202611        |          0 |
+| p202612        |          0 |
+| pmax           |          0 |
++----------------+------------+
+
+PASS: 880000 rows in the partitioned events (copy took 5 s).
+Next:
+  1. new full backup (new PITR starting point):  bash db/evidence/t07/backup.sh
+  2. when everything works, free the space:       mysql -udb102 -pdb102 -h127.0.0.1 shopdb -e 'DROP TABLE events_old'

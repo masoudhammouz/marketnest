@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
 import { requireRole } from '../auth/middleware.js';
@@ -75,8 +76,12 @@ ordersRouter.post('/checkout', async (req, res) => {
         `INSERT INTO orders (tenant_id, store_id, customer_id, order_number, status, channel, currency,
                              subtotal, shipping_fee, discount, total, item_count, shipping_city,
                              shipping_country, created_at, updated_at)
-         VALUES (?, ?, ?, '', 'pending', 'web', ?, ?, 0, 0, ?, ?, ?, ?, UTC_TIMESTAMP(), UTC_TIMESTAMP())`,
-        [tenantId, storeId, customerId, currency, total, total, itemCount, shipping.shippingCity ?? null, country],
+         VALUES (?, ?, ?, ?, 'pending', 'web', ?, ?, 0, 0, ?, ?, ?, ?, UTC_TIMESTAMP(), UTC_TIMESTAMP())`,
+        // order_number is UNIQUE (migration 007) and the real number needs the new id, so the row is
+        // inserted with a unique placeholder and renamed below in the same transaction. A shared
+        // placeholder such as '' would make concurrent checkouts wait on each other's unique check.
+        [tenantId, storeId, customerId, `tmp-${randomUUID().replaceAll('-', '').slice(0, 20)}`,
+          currency, total, total, itemCount, shipping.shippingCity ?? null, country],
       );
       const orderNumber = `MN-${order.insertId}`;
       await conn.execute('UPDATE orders SET order_number = ? WHERE tenant_id = ? AND id = ?',

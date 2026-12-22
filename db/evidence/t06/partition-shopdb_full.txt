@@ -1,0 +1,245 @@
+T06 partitioning of shopdb_full.events — 2026-12-21T23:26:39Z
+
+=== Size of events before
++---------------+---------+----------+
+| rows_estimate | data_mb | index_mb |
++---------------+---------+----------+
+|      42521875 |    4254 |     6462 |
++---------------+---------+----------+
+first event month 2024-08-01, partitions up to 2027-03-01, max id 44000074
+
+=== 1. Create the empty partitioned table events_p
+events_p created with 33 partitions
+
+=== 2. Copy the rows in chunks of 250000 ids
+    0%  id 250000 of 44000074  (2 s elapsed, ~5 min left)
+    1%  id 500000 of 44000074  (4 s elapsed, ~5 min left)
+    1%  id 750000 of 44000074  (5 s elapsed, ~4 min left)
+    2%  id 1000000 of 44000074  (7 s elapsed, ~5 min left)
+    2%  id 1250000 of 44000074  (10 s elapsed, ~5 min left)
+    3%  id 1500000 of 44000074  (11 s elapsed, ~5 min left)
+    3%  id 1750000 of 44000074  (13 s elapsed, ~5 min left)
+    4%  id 2000000 of 44000074  (15 s elapsed, ~5 min left)
+    5%  id 2250000 of 44000074  (16 s elapsed, ~4 min left)
+    5%  id 2500000 of 44000074  (19 s elapsed, ~5 min left)
+    6%  id 2750000 of 44000074  (20 s elapsed, ~5 min left)
+    6%  id 3000000 of 44000074  (22 s elapsed, ~5 min left)
+    7%  id 3250000 of 44000074  (25 s elapsed, ~5 min left)
+    7%  id 3500000 of 44000074  (27 s elapsed, ~5 min left)
+    8%  id 3750000 of 44000074  (29 s elapsed, ~5 min left)
+    9%  id 4000000 of 44000074  (32 s elapsed, ~5 min left)
+    9%  id 4250000 of 44000074  (34 s elapsed, ~5 min left)
+   10%  id 4500000 of 44000074  (36 s elapsed, ~5 min left)
+   10%  id 4750000 of 44000074  (37 s elapsed, ~5 min left)
+   11%  id 5000000 of 44000074  (39 s elapsed, ~5 min left)
+   11%  id 5250000 of 44000074  (41 s elapsed, ~5 min left)
+   12%  id 5500000 of 44000074  (43 s elapsed, ~5 min left)
+   13%  id 5750000 of 44000074  (44 s elapsed, ~4 min left)
+   13%  id 6000000 of 44000074  (46 s elapsed, ~4 min left)
+   14%  id 6250000 of 44000074  (48 s elapsed, ~4 min left)
+   14%  id 6500000 of 44000074  (49 s elapsed, ~4 min left)
+   15%  id 6750000 of 44000074  (52 s elapsed, ~4 min left)
+   15%  id 7000000 of 44000074  (54 s elapsed, ~4 min left)
+   16%  id 7250000 of 44000074  (55 s elapsed, ~4 min left)
+   17%  id 7500000 of 44000074  (59 s elapsed, ~4 min left)
+   17%  id 7750000 of 44000074  (61 s elapsed, ~4 min left)
+   18%  id 8000000 of 44000074  (62 s elapsed, ~4 min left)
+   18%  id 8250000 of 44000074  (65 s elapsed, ~4 min left)
+   19%  id 8500000 of 44000074  (66 s elapsed, ~4 min left)
+   19%  id 8750000 of 44000074  (68 s elapsed, ~4 min left)
+   20%  id 9000000 of 44000074  (71 s elapsed, ~4 min left)
+   21%  id 9250000 of 44000074  (73 s elapsed, ~4 min left)
+   21%  id 9500000 of 44000074  (75 s elapsed, ~4 min left)
+   22%  id 9750000 of 44000074  (77 s elapsed, ~4 min left)
+   22%  id 10000000 of 44000074  (79 s elapsed, ~4 min left)
+   23%  id 10250000 of 44000074  (80 s elapsed, ~4 min left)
+   23%  id 10500000 of 44000074  (82 s elapsed, ~4 min left)
+   24%  id 10750000 of 44000074  (84 s elapsed, ~4 min left)
+   24%  id 11000000 of 44000074  (86 s elapsed, ~4 min left)
+   25%  id 11250000 of 44000074  (88 s elapsed, ~4 min left)
+   26%  id 11500000 of 44000074  (90 s elapsed, ~4 min left)
+   26%  id 11750000 of 44000074  (94 s elapsed, ~4 min left)
+   27%  id 12000000 of 44000074  (95 s elapsed, ~4 min left)
+   27%  id 12250000 of 44000074  (98 s elapsed, ~4 min left)
+   28%  id 12500000 of 44000074  (99 s elapsed, ~4 min left)
+   28%  id 12750000 of 44000074  (101 s elapsed, ~4 min left)
+   29%  id 13000000 of 44000074  (103 s elapsed, ~4 min left)
+   30%  id 13250000 of 44000074  (105 s elapsed, ~4 min left)
+   30%  id 13500000 of 44000074  (107 s elapsed, ~4 min left)
+   31%  id 13750000 of 44000074  (108 s elapsed, ~3 min left)
+   31%  id 14000000 of 44000074  (110 s elapsed, ~3 min left)
+   32%  id 14250000 of 44000074  (113 s elapsed, ~3 min left)
+   32%  id 14500000 of 44000074  (114 s elapsed, ~3 min left)
+   33%  id 14750000 of 44000074  (116 s elapsed, ~3 min left)
+   34%  id 15000000 of 44000074  (118 s elapsed, ~3 min left)
+   34%  id 15250000 of 44000074  (120 s elapsed, ~3 min left)
+   35%  id 15500000 of 44000074  (122 s elapsed, ~3 min left)
+   35%  id 15750000 of 44000074  (124 s elapsed, ~3 min left)
+   36%  id 16000000 of 44000074  (131 s elapsed, ~3 min left)
+   36%  id 16250000 of 44000074  (133 s elapsed, ~3 min left)
+   37%  id 16500000 of 44000074  (137 s elapsed, ~3 min left)
+   38%  id 16750000 of 44000074  (139 s elapsed, ~3 min left)
+   38%  id 17000000 of 44000074  (140 s elapsed, ~3 min left)
+   39%  id 17250000 of 44000074  (143 s elapsed, ~3 min left)
+   39%  id 17500000 of 44000074  (146 s elapsed, ~3 min left)
+   40%  id 17750000 of 44000074  (151 s elapsed, ~3 min left)
+   40%  id 18000000 of 44000074  (153 s elapsed, ~3 min left)
+   41%  id 18250000 of 44000074  (157 s elapsed, ~3 min left)
+   42%  id 18500000 of 44000074  (158 s elapsed, ~3 min left)
+   42%  id 18750000 of 44000074  (167 s elapsed, ~3 min left)
+   43%  id 19000000 of 44000074  (169 s elapsed, ~3 min left)
+   43%  id 19250000 of 44000074  (174 s elapsed, ~3 min left)
+   44%  id 19500000 of 44000074  (176 s elapsed, ~3 min left)
+   44%  id 19750000 of 44000074  (180 s elapsed, ~3 min left)
+   45%  id 20000000 of 44000074  (183 s elapsed, ~3 min left)
+   46%  id 20250000 of 44000074  (186 s elapsed, ~3 min left)
+   46%  id 20500000 of 44000074  (189 s elapsed, ~3 min left)
+   47%  id 20750000 of 44000074  (192 s elapsed, ~3 min left)
+   47%  id 21000000 of 44000074  (196 s elapsed, ~3 min left)
+   48%  id 21250000 of 44000074  (202 s elapsed, ~3 min left)
+   48%  id 21500000 of 44000074  (203 s elapsed, ~3 min left)
+   49%  id 21750000 of 44000074  (208 s elapsed, ~3 min left)
+   49%  id 22000000 of 44000074  (209 s elapsed, ~3 min left)
+   50%  id 22250000 of 44000074  (212 s elapsed, ~3 min left)
+   51%  id 22500000 of 44000074  (215 s elapsed, ~3 min left)
+   51%  id 22750000 of 44000074  (218 s elapsed, ~3 min left)
+   52%  id 23000000 of 44000074  (222 s elapsed, ~3 min left)
+   52%  id 23250000 of 44000074  (223 s elapsed, ~3 min left)
+   53%  id 23500000 of 44000074  (233 s elapsed, ~3 min left)
+   53%  id 23750000 of 44000074  (234 s elapsed, ~3 min left)
+   54%  id 24000000 of 44000074  (238 s elapsed, ~3 min left)
+   55%  id 24250000 of 44000074  (241 s elapsed, ~3 min left)
+   55%  id 24500000 of 44000074  (246 s elapsed, ~3 min left)
+   56%  id 24750000 of 44000074  (247 s elapsed, ~3 min left)
+   56%  id 25000000 of 44000074  (252 s elapsed, ~3 min left)
+   57%  id 25250000 of 44000074  (253 s elapsed, ~3 min left)
+   57%  id 25500000 of 44000074  (258 s elapsed, ~3 min left)
+   58%  id 25750000 of 44000074  (260 s elapsed, ~3 min left)
+   59%  id 26000000 of 44000074  (267 s elapsed, ~3 min left)
+   59%  id 26250000 of 44000074  (269 s elapsed, ~3 min left)
+   60%  id 26500000 of 44000074  (273 s elapsed, ~3 min left)
+   60%  id 26750000 of 44000074  (275 s elapsed, ~2 min left)
+   61%  id 27000000 of 44000074  (280 s elapsed, ~2 min left)
+   61%  id 27250000 of 44000074  (282 s elapsed, ~2 min left)
+   62%  id 27500000 of 44000074  (287 s elapsed, ~2 min left)
+   63%  id 27750000 of 44000074  (288 s elapsed, ~2 min left)
+   63%  id 28000000 of 44000074  (293 s elapsed, ~2 min left)
+   64%  id 28250000 of 44000074  (295 s elapsed, ~2 min left)
+   64%  id 28500000 of 44000074  (302 s elapsed, ~2 min left)
+   65%  id 28750000 of 44000074  (303 s elapsed, ~2 min left)
+   65%  id 29000000 of 44000074  (308 s elapsed, ~2 min left)
+   66%  id 29250000 of 44000074  (310 s elapsed, ~2 min left)
+   67%  id 29500000 of 44000074  (314 s elapsed, ~2 min left)
+   67%  id 29750000 of 44000074  (316 s elapsed, ~2 min left)
+   68%  id 30000000 of 44000074  (318 s elapsed, ~2 min left)
+   68%  id 30250000 of 44000074  (322 s elapsed, ~2 min left)
+   69%  id 30500000 of 44000074  (325 s elapsed, ~2 min left)
+   69%  id 30750000 of 44000074  (329 s elapsed, ~2 min left)
+   70%  id 31000000 of 44000074  (336 s elapsed, ~2 min left)
+   71%  id 31250000 of 44000074  (339 s elapsed, ~2 min left)
+   71%  id 31500000 of 44000074  (344 s elapsed, ~2 min left)
+   72%  id 31750000 of 44000074  (346 s elapsed, ~2 min left)
+   72%  id 32000000 of 44000074  (347 s elapsed, ~2 min left)
+   73%  id 32250000 of 44000074  (352 s elapsed, ~2 min left)
+   73%  id 32500000 of 44000074  (355 s elapsed, ~2 min left)
+   74%  id 32750000 of 44000074  (359 s elapsed, ~2 min left)
+   74%  id 33000000 of 44000074  (361 s elapsed, ~2 min left)
+   75%  id 33250000 of 44000074  (366 s elapsed, ~1 min left)
+   76%  id 33500000 of 44000074  (368 s elapsed, ~1 min left)
+   76%  id 33750000 of 44000074  (373 s elapsed, ~1 min left)
+   77%  id 34000000 of 44000074  (374 s elapsed, ~1 min left)
+   77%  id 34250000 of 44000074  (378 s elapsed, ~1 min left)
+   78%  id 34500000 of 44000074  (381 s elapsed, ~1 min left)
+   78%  id 34750000 of 44000074  (385 s elapsed, ~1 min left)
+   79%  id 35000000 of 44000074  (386 s elapsed, ~1 min left)
+   80%  id 35250000 of 44000074  (391 s elapsed, ~1 min left)
+   80%  id 35500000 of 44000074  (393 s elapsed, ~1 min left)
+   81%  id 35750000 of 44000074  (398 s elapsed, ~1 min left)
+   81%  id 36000000 of 44000074  (399 s elapsed, ~1 min left)
+   82%  id 36250000 of 44000074  (405 s elapsed, ~1 min left)
+   82%  id 36500000 of 44000074  (408 s elapsed, ~1 min left)
+   83%  id 36750000 of 44000074  (412 s elapsed, ~1 min left)
+   84%  id 37000000 of 44000074  (414 s elapsed, ~1 min left)
+   84%  id 37250000 of 44000074  (419 s elapsed, ~1 min left)
+   85%  id 37500000 of 44000074  (420 s elapsed, ~1 min left)
+   85%  id 37750000 of 44000074  (425 s elapsed, ~1 min left)
+   86%  id 38000000 of 44000074  (427 s elapsed, ~1 min left)
+   86%  id 38250000 of 44000074  (428 s elapsed, ~1 min left)
+   87%  id 38500000 of 44000074  (434 s elapsed, ~1 min left)
+   88%  id 38750000 of 44000074  (438 s elapsed, ~0 min left)
+   88%  id 39000000 of 44000074  (442 s elapsed, ~0 min left)
+   89%  id 39250000 of 44000074  (443 s elapsed, ~0 min left)
+   89%  id 39500000 of 44000074  (448 s elapsed, ~0 min left)
+   90%  id 39750000 of 44000074  (450 s elapsed, ~0 min left)
+   90%  id 40000000 of 44000074  (455 s elapsed, ~0 min left)
+   91%  id 40250000 of 44000074  (456 s elapsed, ~0 min left)
+   92%  id 40500000 of 44000074  (462 s elapsed, ~0 min left)
+   92%  id 40750000 of 44000074  (464 s elapsed, ~0 min left)
+   93%  id 41000000 of 44000074  (468 s elapsed, ~0 min left)
+   93%  id 41250000 of 44000074  (469 s elapsed, ~0 min left)
+   94%  id 41500000 of 44000074  (476 s elapsed, ~0 min left)
+   94%  id 41750000 of 44000074  (478 s elapsed, ~0 min left)
+   95%  id 42000000 of 44000074  (482 s elapsed, ~0 min left)
+   96%  id 42250000 of 44000074  (484 s elapsed, ~0 min left)
+   96%  id 42500000 of 44000074  (488 s elapsed, ~0 min left)
+   97%  id 42750000 of 44000074  (490 s elapsed, ~0 min left)
+   97%  id 43000000 of 44000074  (494 s elapsed, ~0 min left)
+   98%  id 43250000 of 44000074  (497 s elapsed, ~0 min left)
+   98%  id 43500000 of 44000074  (501 s elapsed, ~0 min left)
+   99%  id 43750000 of 44000074  (504 s elapsed, ~0 min left)
+   99%  id 44000000 of 44000074  (510 s elapsed, ~0 min left)
+  100%  id 44000074 of 44000074  (510 s elapsed, ~0 min left)
+copied in 510 s
+
+=== 3. Build the secondary indexes on events_p
+ADD INDEX ix_events_product_type_session (product_id,event_type,session_id), ADD INDEX ix_events_session_type_time (session_id,event_type,occurred_at), ADD INDEX ix_events_store_time_type (store_id,occurred_at,event_type)
+indexes built in 1924 s
+
+=== 4. Catch up, verify, swap
+events:   44000074 rows, max id 44000074
+events_p: 44000074 rows, max id 44000074
+swapped: events is now partitioned; the original is events_old
+
+=== Rows per partition (estimates from InnoDB statistics)
++----------------+------------+
+| PARTITION_NAME | TABLE_ROWS |
++----------------+------------+
+| p202408        |         75 |
+| p202409        |    1077633 |
+| p202410        |    1173079 |
+| p202411        |    1526984 |
+| p202412        |    1589392 |
+| p202501        |    1335148 |
+| p202502        |    1253595 |
+| p202503        |    1609091 |
+| p202504        |    1432170 |
+| p202505        |    1539769 |
+| p202506        |    1528295 |
+| p202507        |    1625914 |
+| p202508        |    1713233 |
+| p202509        |    1681164 |
+| p202510        |    1797092 |
+| p202511        |    2317548 |
+| p202512        |    2343689 |
+| p202601        |    1979020 |
+| p202602        |    1824662 |
+| p202603        |    2273481 |
+| p202604        |    2016077 |
+| p202605        |    2129709 |
+| p202606        |    2086732 |
+| p202607        |    2211032 |
+| p202608        |    2277577 |
+| p202609        |     922635 |
+| p202610        |          0 |
+| p202611        |          0 |
+| p202612        |         82 |
+| p202701        |          0 |
+| p202702        |          0 |
+| p202703        |          0 |
+| pmax           |          0 |
++----------------+------------+
+
+PASS: 44000074 rows in the partitioned events (copy took 510 s).
+Next:
+  1. new full backup (new PITR starting point):  bash db/evidence/t07/backup.sh
+  2. when everything works, free the space:       mysql -udb102 -pdb102 -h127.0.0.1 shopdb_full -e 'DROP TABLE events_old'

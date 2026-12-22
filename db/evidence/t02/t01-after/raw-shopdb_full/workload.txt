@@ -1,0 +1,84 @@
+$ python3 run_workload.py --target full --threads 8 --duration 300
+target full: 127.0.0.1:3306/shopdb_full - sampling parameters from the live data ...
+200 stores, 6,000,009 orders, 44,000,074 events. Running 21 query shapes on 8 threads for 300s ...
+      5s     2,771 statements
+     10s     3,067 statements
+     17s     3,407 statements
+     22s     4,993 statements
+     27s     6,238 statements
+     32s     8,950 statements
+     37s    12,838 statements
+     42s    18,909 statements
+     47s    25,043 statements
+     54s    31,483 statements
+     59s    38,054 statements
+     64s    43,719 statements
+     69s    50,315 statements
+     74s    55,706 statements
+     79s    61,120 statements
+     84s    67,815 statements
+     91s    73,215 statements
+     96s    78,978 statements
+    101s    86,248 statements
+    106s    93,166 statements
+    111s   100,062 statements
+    116s   105,945 statements
+    123s   112,180 statements
+    128s   118,382 statements
+    133s   124,745 statements
+    138s   130,321 statements
+    143s   134,907 statements
+    148s   140,786 statements
+    153s   146,477 statements
+    160s   152,465 statements
+    165s   158,414 statements
+    170s   164,313 statements
+    175s   169,570 statements
+    180s   175,183 statements
+    185s   181,209 statements
+    192s   186,190 statements
+    197s   191,678 statements
+    202s   197,170 statements
+    207s   203,907 statements
+    212s   209,776 statements
+    217s   215,113 statements
+    224s   221,365 statements
+    229s   228,418 statements
+    234s   234,373 statements
+    239s   239,804 statements
+    244s   244,797 statements
+    249s   251,067 statements
+    254s   257,469 statements
+    261s   262,684 statements
+    266s   269,002 statements
+    271s   274,526 statements
+    276s   280,782 statements
+    281s   287,353 statements
+    286s   292,835 statements
+    294s   298,100 statements
+    299s   303,619 statements
+    304s   305,106 statements
+
+query                          execs   t/o  err    avg ms    p95 ms    max ms   total s
+daily_revenue_platform          2584     0    0     207.3     344.7       559     535.6
+abandoned_checkouts             1315     2    0     367.3    1383.7     20005     483.0
+top_products_store              5335     0    0      77.7     350.5      1169     414.3
+insert_event                   15987     0    0      18.5      29.7       494     296.2
+store_dashboard_kpis           10728     0    0      11.1      47.1       227     119.0
+store_orders_by_status         13380     0    0       8.3      25.7      1792     110.7
+events_by_type_store            2684     0    0      21.3      95.3       235      57.0
+order_items_for_order          37337     0    0       1.0       2.7        55      37.2
+recent_orders_store            23969     0    0       1.4       2.1       111      34.5
+product_view_funnel             2720     0    0       9.9      22.1       952      27.1
+payments_for_order             21335     0    0       1.1       2.7       318      22.4
+order_by_id                    47865     0    0       0.4       0.8        97      19.5
+customer_order_history         18549     0    0       0.8       2.2       164      15.7
+customer_search_lastname        7956     0    0       1.9       5.8       954      14.7
+events_for_session              8114     0    0       1.7       2.3      1017      13.7
+order_search_by_city            5281     0    0       2.2       5.3       161      11.7
+product_by_sku                 26526     0    0       0.4       0.8        19      10.5
+customer_by_email              21277     0    0       0.4       0.8        55       8.8
+order_by_number                16176     0    0       0.4       0.9        32       7.0
+store_by_slug                  15988     0    0       0.4       0.7        10       5.8
+
+305106 statements in 304s = 1005 statements/s (client-side view; now compare with sys.statement_analysis)

@@ -1,0 +1,207 @@
+{
+  "at": "2026-12-21T23:24:12.371Z",
+  "version": "8.0.46-0ubuntu0.24.04.6",
+  "params": {
+    "session": "578d0382bf6e153525d84d33cf2fab02",
+    "orderNumber": "S027-00028185",
+    "store": 1,
+    "product": 4573,
+    "custStore": 25,
+    "prefix": "Pal",
+    "cityStore": 27,
+    "city": "Carloshaven"
+  },
+  "measures": [
+    {
+      "rank": 1,
+      "ms": 1.0797000000000025,
+      "runs": 5,
+      "rowsExamined": 6,
+      "rowsSent": 3,
+      "timedOut": false,
+      "access": "events: ref (ix_events_session_type_time), ~3 rows",
+      "plan": "-> Sort: `events`.occurred_at  (cost=3.3 rows=3) (actual time=0.095..0.0952 rows=3 loops=1)\n    -> Index lookup on events using ix_events_session_type_time (session_id='578d0382bf6e153525d84d33cf2fab02'), with index condition: (`events`.session_id = '578d0382bf6e153525d84d33cf2fab02')  (cost=3.3 rows=3) (actual time=0.0386..0.0401 rows=3 loops=1)\n"
+    },
+    {
+      "rank": 2,
+      "ms": 0.5752999999999702,
+      "runs": 5,
+      "rowsExamined": 1,
+      "rowsSent": 1,
+      "timedOut": false,
+      "access": "orders: const (uq_orders_number), ~1 rows",
+      "plan": "-> Rows fetched before execution  (cost=0..0 rows=1) (actual time=48e-6..90e-6 rows=1 loops=1)\n"
+    },
+    {
+      "rank": 3,
+      "ms": 36.32600000000002,
+      "runs": 5,
+      "rowsExamined": 64687,
+      "rowsSent": 7,
+      "timedOut": false,
+      "access": "events: range (ix_events_store_time_type), ~134380 rows",
+      "plan": "-> Table scan on <temporary>  (actual time=36.7..36.7 rows=7 loops=1)\n    -> Aggregate using temporary table  (actual time=36.7..36.7 rows=7 loops=1)\n        -> Filter: ((`events`.store_id = 1) and (`events`.occurred_at >= <cache>(('2026-09-13 00:00:00' - interval 7 day))))  (cost=27205 rows=134380) (actual time=0.075..14.1 rows=64687 loops=1)\n            -> Covering index range scan on events using ix_events_store_time_type over (store_id = 1 AND '2026-09-06 00:00:00.000' <= occurred_at)  (cost=27205 rows=134380) (actual time=0.0731..9.99 rows=64687 loops=1)\n"
+    },
+    {
+      "rank": 4,
+      "ms": 0.8690000000000282,
+      "runs": 5,
+      "rowsExamined": 410,
+      "rowsSent": 1,
+      "timedOut": false,
+      "access": "events: ref (ix_events_product_type_session), ~410 rows",
+      "plan": "-> Aggregate: count(distinct `events`.session_id)  (cost=90.2 rows=1) (actual time=0.255..0.255 rows=1 loops=1)\n    -> Filter: (`events`.event_type = 'product_view')  (cost=49.2 rows=410) (actual time=0.0145..0.111 rows=410 loops=1)\n        -> Covering index lookup on events using ix_events_product_type_session (product_id=4573, event_type='product_view')  (cost=49.2 rows=410) (actual time=0.0132..0.0706 rows=410 loops=1)\n"
+    },
+    {
+      "rank": 5,
+      "ms": 48.399900000000116,
+      "runs": 5,
+      "rowsExamined": 8338,
+      "rowsSent": 1,
+      "timedOut": false,
+      "access": "e: range (ix_events_store_time_type), ~58854 rows; x: ref (ix_events_session_type_time), ~1 rows",
+      "plan": "-> Aggregate: count(0)  (cost=93716 rows=1) (actual time=47.4..47.4 rows=1 loops=1)\n    -> Nested loop antijoin  (cost=86076 rows=76403) (actual time=6.24..47.3 rows=258 loops=1)\n        -> Index range scan on e using ix_events_store_time_type over (store_id = 1 AND '2026-09-10 00:00:00.000' <= occurred_at AND 'checkout_started' <= event_type), with index condition: ((e.event_type = 'checkout_started') and (e.store_id = 1) and (e.occurred_at >= <cache>(('2026-09-13 00:00:00' - interval 3 day))))  (cost=69984 rows=58854) (actual time=5.51..18.7 rows=4298 loops=1)\n        -> Filter: (x.event_type = 'order_placed')  (cost=1.3 rows=1.3) (actual time=0.00644..0.00644 rows=0.94 loops=4298)\n            -> Covering index lookup on x using ix_events_session_type_time (session_id=e.session_id, event_type='order_placed')  (cost=1.3 rows=1.3) (actual time=0.00626..0.00626 rows=0.94 loops=4298)\n"
+    },
+    {
+      "rank": 6,
+      "ms": 74.80960000000005,
+      "runs": 5,
+      "rowsExamined": 146779,
+      "rowsSent": 14,
+      "timedOut": false,
+      "access": "orders: range (ix_orders_created_status_total), ~275402 rows",
+      "plan": "-> Sort: d  (actual time=75.9..75.9 rows=14 loops=1)\n    -> Table scan on <temporary>  (actual time=75.8..75.8 rows=14 loops=1)\n        -> Aggregate using temporary table  (actual time=75.8..75.8 rows=14 loops=1)\n            -> Filter: ((orders.created_at >= <cache>(('2026-09-13 00:00:00' - interval 14 day))) and (orders.`status` in ('paid','fulfilled','shipped','delivered')))  (cost=55753 rows=137701) (actual time=0.0317..45.6 rows=129255 loops=1)\n                -> Covering index range scan on orders using ix_orders_created_status_total over ('2026-08-30 00:00:00' <= created_at AND 'paid' <= status)  (cost=55753 rows=275402) (actual time=0.0296..20.9 rows=146765 loops=1)\n"
+    },
+    {
+      "rank": 8,
+      "ms": 0.83199999999988,
+      "runs": 5,
+      "rowsExamined": 20,
+      "rowsSent": 20,
+      "timedOut": false,
+      "access": "customers: range (ix_customers_store_last_name), ~30 rows",
+      "plan": "-> Limit: 20 row(s)  (cost=13.8 rows=20) (actual time=0.0983..0.236 rows=20 loops=1)\n    -> Index range scan on customers using ix_customers_store_last_name over (store_id = 25 AND 'Pal' <= last_name <= 'Pal????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????'), with index condition: ((customers.store_id = 25) and (customers.last_name like 'Pal%'))  (cost=13.8 rows=30) (actual time=0.0977..0.233 rows=20 loops=1)\n"
+    },
+    {
+      "rank": 9,
+      "ms": 0.8557000000000698,
+      "runs": 5,
+      "rowsExamined": 50,
+      "rowsSent": 50,
+      "timedOut": false,
+      "access": "orders: ref (ix_orders_store_city_created), ~76 rows",
+      "plan": "-> Limit: 50 row(s)  (cost=26.6 rows=50) (actual time=0.0452..0.155 rows=50 loops=1)\n    -> Index lookup on orders using ix_orders_store_city_created (store_id=27, shipping_city='Carloshaven') (reverse)  (cost=26.6 rows=76) (actual time=0.0447..0.153 rows=50 loops=1)\n"
+    }
+  ],
+  "writes": [
+    {
+      "table": "events",
+      "rows": 20000,
+      "ms": 2366.0973000000013,
+      "rowsPerSec": 8453
+    },
+    {
+      "table": "orders",
+      "rows": 20000,
+      "ms": 2444.7410999999993,
+      "rowsPerSec": 8181
+    }
+  ],
+  "tables": [
+    {
+      "table": "customers",
+      "rows": 1492713,
+      "dataMb": 170.71875,
+      "indexMb": 156.59375
+    },
+    {
+      "table": "events",
+      "rows": 42521875,
+      "dataMb": 4254,
+      "indexMb": 6461.765625
+    },
+    {
+      "table": "orders",
+      "rows": 5808463,
+      "dataMb": 703,
+      "indexMb": 1194.75
+    }
+  ],
+  "indexSizes": [
+    {
+      "table": "customers",
+      "index": "PRIMARY",
+      "mb": 170.7188
+    },
+    {
+      "table": "customers",
+      "index": "ix_customers_store_last_name",
+      "mb": 41.5938
+    },
+    {
+      "table": "customers",
+      "index": "uq_customers_store_email",
+      "mb": 115
+    },
+    {
+      "table": "events",
+      "index": "PRIMARY",
+      "mb": 4254
+    },
+    {
+      "table": "events",
+      "index": "ix_events_product_type_session",
+      "mb": 2567
+    },
+    {
+      "table": "events",
+      "index": "ix_events_session_type_time",
+      "mb": 2655.7813
+    },
+    {
+      "table": "events",
+      "index": "ix_events_store_time_type",
+      "mb": 1238.9844
+    },
+    {
+      "table": "orders",
+      "index": "PRIMARY",
+      "mb": 703
+    },
+    {
+      "table": "orders",
+      "index": "fk_orders_customer",
+      "mb": 211
+    },
+    {
+      "table": "orders",
+      "index": "ix_orders_created_status_total",
+      "mb": 169.7969
+    },
+    {
+      "table": "orders",
+      "index": "ix_orders_store",
+      "mb": 115.6719
+    },
+    {
+      "table": "orders",
+      "index": "ix_orders_store_city_created",
+      "mb": 242.9844
+    },
+    {
+      "table": "orders",
+      "index": "ix_orders_store_created",
+      "mb": 149.7656
+    },
+    {
+      "table": "orders",
+      "index": "ix_orders_store_status",
+      "mb": 122.7031
+    },
+    {
+      "table": "orders",
+      "index": "uq_orders_number",
+      "mb": 182.8281
+    }
+  ]
+}
