@@ -145,6 +145,16 @@ function StoreProducts({ slug }: { slug: string }) {
     setParams(next);
   };
 
+  if (error && !data) {
+    return (
+      <section className="card">
+        <h1>Store not found</h1>
+        <p className="muted">{error === 'Store not found' ? `No store is listed at /stores/${slug}.` : error}</p>
+        <p><Link to="/">← All stores</Link></p>
+      </section>
+    );
+  }
+
   return (
     <section>
       <p><Link to="/">← All stores</Link></p>

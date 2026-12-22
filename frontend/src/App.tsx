@@ -40,9 +40,19 @@ export default function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/merchant" element={<RequireRole roles={['merchant']}><MerchantPage /></RequireRole>} />
           <Route path="/admin" element={<RequireRole roles={['admin']}><AdminPage /></RequireRole>} />
-          <Route path="*" element={<p>Page not found. <Link to="/">Go home</Link></p>} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </>
+  );
+}
+
+function NotFound() {
+  return (
+    <section className="card">
+      <h1>Page not found</h1>
+      <p>This address does not match any page.</p>
+      <p><Link to="/">← Back to the shop</Link></p>
+    </section>
   );
 }

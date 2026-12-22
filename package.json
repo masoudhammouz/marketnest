@@ -19,6 +19,8 @@
     "full:test": "npm run full:test --prefix backend",
     "speed": "npm run speed --prefix backend",
     "full:speed": "npm run full:speed --prefix backend",
+    "isolation": "npm run isolation --prefix backend",
+    "full:isolation": "npm run full:isolation --prefix backend",
     "full:monitor": "npm run full:monitor --prefix backend",
     "kibana:setup": "node db/evidence/t09/kibana-setup.mjs",
     "es-sync": "npm run es-sync --prefix backend",

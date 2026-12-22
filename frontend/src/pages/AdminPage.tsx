@@ -112,7 +112,7 @@ function Users() {
             <tr key={u.id}>
               <td>{u.id}</td><td>{u.email}</td><td>{u.fullName}</td><td>{u.role}</td><td>{u.tenantId ?? '—'}</td><td>{when(u.lastLoginAt)}</td>
               <td><span className={`badge ${u.status}`}>{u.status}</span>{u.failedLogins > 0 && <small className="muted"> {u.failedLogins} failed</small>}</td>
-              <td>{u.role !== 'admin' && <button className="small" onClick={() => toggle(u)}>{u.status === 'active' ? 'Suspend' : 'Activate'}</button>}</td>
+              <td>{u.role !== 'admin' && <button className={`small ${u.status === 'active' ? 'danger' : ''}`} onClick={() => toggle(u)}>{u.status === 'active' ? 'Suspend' : 'Activate'}</button>}</td>
             </tr>
           ))}
         </tbody>
@@ -157,7 +157,7 @@ function Stores() {
               <td>{s.tenantName}<br /><small className="muted">{s.plan}</small></td><td>{s.ownerEmail ?? '—'}</td>
               <td>{fmt(s.products)}</td><td>{fmt(s.orders)}</td>
               <td><span className={`badge ${s.status}`}>{s.status}</span>{s.reason && <><br /><small className="muted">{s.reason}</small></>}</td>
-              <td><button className="small" onClick={() => toggle(s)}>{s.status === 'active' ? 'Suspend' : 'Activate'}</button></td>
+              <td><button className={`small ${s.status === 'active' ? 'danger' : ''}`} onClick={() => toggle(s)}>{s.status === 'active' ? 'Suspend' : 'Activate'}</button></td>
             </tr>
           ))}
         </tbody>
