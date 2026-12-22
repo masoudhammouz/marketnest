@@ -23,7 +23,15 @@ export function ProductPage() {
     return () => { current = false; };
   }, [id]);
 
-  if (error) return <p className="error">{error} — <Link to="/">back to the shop</Link></p>;
+  if (error) {
+    return (
+      <section className="card">
+        <h1>Product not found</h1>
+        <p className="muted">{error === 'Product not found' ? 'This product does not exist or is no longer for sale.' : error}</p>
+        <p><Link to="/">← Back to the shop</Link></p>
+      </section>
+    );
+  }
   if (!product) return <p className="muted">Loading…</p>;
   return (
     <section className="card">
