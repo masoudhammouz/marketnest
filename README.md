@@ -8,12 +8,14 @@ and the admin manages accounts and stores. It runs on the course kit's full data
 React + TypeScript · Node.js + Express (raw SQL with `mysql2`) · MySQL 8.0 · Elasticsearch + Kibana 8.15
 · Docker for the extra MySQL servers (replica, shard).
 
+**Video (15 min):** [MarketNest-Group11.mp4 on Google Drive](https://drive.google.com/file/d/1_O-UumwYvI1ibQ-rq-4y3FDBpb3xTqwC/view) · **Report:** [docs/report/DB102-Final-11-MarketNest.pdf](docs/report/DB102-Final-11-MarketNest.pdf)
+
 | Section | Owner | Notes |
 |---|---|---|
-| 1. Accounts, roles, admin panel | Masoud | [docs/section-1-auth-admin.md](docs/section-1-auth-admin.md) |
-| 2. Store directory, catalogue, search | Hossam | [docs/section-2-catalog.md](docs/section-2-catalog.md) |
-| 3. Cart, checkout, order history | Abdulrahman | [docs/section-3-orders.md](docs/section-3-orders.md) |
-| 4. Seller dashboard | Saif | [docs/section-4-seller.md](docs/section-4-seller.md) |
+| 1. Accounts, roles, admin panel | Masoud Hammouz | [docs/section-1-auth-admin.md](docs/section-1-auth-admin.md) |
+| 2. Store directory, catalogue, search | Hussam Dwabshieh | [docs/section-2-catalog.md](docs/section-2-catalog.md) |
+| 3. Cart, checkout, order history | Abdulrahman Hassoun | [docs/section-3-orders.md](docs/section-3-orders.md) |
+| 4. Seller dashboard | Saif Owda | [docs/section-4-seller.md](docs/section-4-seller.md) |
 
 Schema: [db/schema/ddl.sql](db/schema/ddl.sql) (full DDL, dumped from `shopdb_full`) and [docs/erd.md](docs/erd.md).
 Report pages: [docs/report/](docs/report/). Who did what: [docs/report/contributions.md](docs/report/contributions.md).
