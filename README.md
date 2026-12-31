@@ -8,7 +8,7 @@ and the admin manages accounts and stores. It runs on the course kit's full data
 React + TypeScript · Node.js + Express (raw SQL with `mysql2`) · MySQL 8.0 · Elasticsearch + Kibana 8.15
 · Docker for the extra MySQL servers (replica, shard).
 
-**Video (15 min):** [MarketNest-Group11.mp4 on Google Drive](https://drive.google.com/file/d/1_O-UumwYvI1ibQ-rq-4y3FDBpb3xTqwC/view) · **Report:** [docs/report/DB102-Final-11-MarketNest.pdf](docs/report/DB102-Final-11-MarketNest.pdf)
+**Project files on Google Drive (15-min video, report):** [MarketNest folder](https://drive.google.com/drive/folders/135r7eFEWsbgZ8iISAuRabE_bYpCDqyuC?usp=sharing) · **Report:** [docs/report/DB102-Final-11-MarketNest.pdf](docs/report/DB102-Final-11-MarketNest.pdf)
 
 | Section | Owner | Notes |
 |---|---|---|
