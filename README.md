@@ -13,7 +13,7 @@ React + TypeScript · Node.js + Express (raw SQL with `mysql2`) · MySQL 8.0 · 
 | Section | Owner | Notes |
 |---|---|---|
 | 1. Accounts, roles, admin panel | Masoud Hammouz | [docs/section-1-auth-admin.md](docs/section-1-auth-admin.md) |
-| 2. Store directory, catalogue, search | Hussam Dwabshieh | [docs/section-2-catalog.md](docs/section-2-catalog.md) |
+| 2. Store directory, catalogue, search | Hussam Darawsheh | [docs/section-2-catalog.md](docs/section-2-catalog.md) |
 | 3. Cart, checkout, order history | Abdulrahman Hassoun | [docs/section-3-orders.md](docs/section-3-orders.md) |
 | 4. Seller dashboard | Saif Owda | [docs/section-4-seller.md](docs/section-4-seller.md) |
 
